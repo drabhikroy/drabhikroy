@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="140" viewBox="0 0 420 140" role="img" aria-label="Causality: Quasi-experimental analysis and causal inference.">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#161b22"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4493f8"/>
+      <stop offset="1" stop-color="#4493f8" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="c"><rect x="0.5" y="0.5" width="419" height="139" rx="14"/></clipPath>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+    <rect x="0.5" y="0.5" width="419" height="139" rx="14" fill="url(#g)" stroke="#30363d"/>
+    <rect x="0" y="0" width="420" height="3" fill="url(#a)" clip-path="url(#c)"/>
+    <image x="22" y="22" width="52" height="52" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4Ij4KICA8IS0tIFdpbmRvdyBib2R5LCB0aGUgc2FtZSByeD03IGRhcmsgdGlsZSB1c2VkIGFjcm9zcyB0aGUgcGVyc29uJ3Mgb3RoZXIKICAgICAgIHByb2plY3QgaWNvbnMgKHZpc3VhbGl6YXRpb25zLWxvZ28sIHNoaW55LWFwcHMtbG9nbywgdGVybWluYWwtbG9nbykuIC0tPgogIDxyZWN0IHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcng9IjciIGZpbGw9IiMxNDE2MWMiLz4KCiAgPGcgZm9udC1mYW1pbHk9IidJQk0gUGxleCBNb25vJywgdWktbW9ub3NwYWNlLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI2MDAiPgogICAgPHRleHQgeD0iNyIgIHk9IjE5IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWFhOWU2Ij5PPC90ZXh0PgogICAgPHRleHQgeD0iMjAiIHk9IjIwIiBmb250LXNpemU9IjE1IiBmaWxsPSIjZTg4MzNhIj5YPC90ZXh0PgogICAgPHRleHQgeD0iMzQiIHk9IjE5IiBmb250LXNpemU9IjEyIiBmaWxsPSIjZTg4MzNhIj5PPC90ZXh0PgoKICAgIDxsaW5lIHgxPSI0IiB5MT0iMjYiIHgyPSI0NCIgeTI9IjI2IiBzdHJva2U9IiM1NjVmNzQiIHN0cm9rZS13aWR0aD0iMiIKICAgICAgICAgIHN0cm9rZS1kYXNoYXJyYXk9IjMuNSAzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgoKICAgIDx0ZXh0IHg9IjciICB5PSIzOCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVhYTllNiI+TzwvdGV4dD4KICAgIDx0ZXh0IHg9IjM0IiB5PSIzOCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVhYTllNiI+TzwvdGV4dD4KICA8L2c+Cjwvc3ZnPgo="/>
+    <text x="92" y="39" font-size="17" font-weight="600" fill="#e6edf3">Causality</text>
+    <text x="92" y="62" font-size="13" fill="#9198a1"><tspan x="92" dy="0">Quasi-experimental analysis and causal</tspan><tspan x="92" dy="19">inference.</tspan></text>
+    <rect x="92.0" y="96" width="60.1" height="22" rx="11" fill="#4493f8" fill-opacity="0.16" stroke="#4493f8" stroke-opacity="0.35"/><text x="122.1" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#4493f8">R Shiny</text><rect x="158.1" y="96" width="68.6" height="22" rx="11" fill="#4493f8" fill-opacity="0.16" stroke="#4493f8" stroke-opacity="0.35"/><text x="192.4" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#4493f8">Local ML</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="140" viewBox="0 0 420 140" role="img" aria-label="Hyper Cards: Groups terminal commands and output into cards you can copy, collapse, and search.">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#161b22"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f778ba"/>
+      <stop offset="1" stop-color="#f778ba" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="c"><rect x="0.5" y="0.5" width="419" height="139" rx="14"/></clipPath>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+    <rect x="0.5" y="0.5" width="419" height="139" rx="14" fill="url(#g)" stroke="#30363d"/>
+    <rect x="0" y="0" width="420" height="3" fill="url(#a)" clip-path="url(#c)"/>
+    <image x="22" y="22" width="52" height="52" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjggMTAgOTk2IDE1MTciPjxwYXRoIGZpbGw9IiMwRjBFMEYiIGQ9Ik0gOTYxIDE4IEwgNjAxIDE5NyBMIDY4MSAyMzEgTCAzNTQgMzg0IEwgNTM3IDQyOSBMIDE1MyA2NjkgTCAzOTAgNjY2IEwgNTAgOTM2IEwgMjQ0IDk0NSBMIDM3IDExNDUgTCAyMDMgMTE0NyBMIDE4IDE1MTggTCAzNjUgMTM4NSBMIDI5NCAxMzQ0IEwgNTYzIDEyMzYgTCA0NTUgMTE5NiBMIDgwNSAxMDE3IEwgNjAxIDk4MSBMIDk0MCA3NTMgTCA2ODMgNzQyIEwgOTc0IDUzOCBMIDc0MSA0ODMgTCA5OTUgMjYxIEwgODI2IDI3NyBaIi8+PHBhdGggZmlsbD0iI0ZERjlFNSIgZD0iTSA4ODQgOTEgTCA2OTEgMTg5IEwgNzczIDIxMyBMIDc3MyAyMzAgTCA0NDkgMzc2IEwgNjQ1IDQwOCBMIDI2OSA2NDEgTCA0MTkgNjIxIEwgNDg5IDYyNyBMIDM4NSA3MjYgTCAxNDMgOTA5IEwgMzMzIDkwMSBMIDExOCAxMTE4IEwgMjY4IDExMDIgTCA5MCAxNDQ1IEwgMjcyIDEzNzUgTCAyMDUgMTM0MCBMIDQ1NCAxMjM3IEwgMzU4IDExOTggTCA2OTYgMTAzNyBMIDUwOSAxMDE5IEwgNDk3IDEwMDEgTCA4NDcgNzc3IEwgNTc3IDc4OSBMIDU2NiA3NzYgTCA4NzkgNTU2IEwgNjQ5IDUwMyBMIDg4MCAzMDYgTCA3NTcgMzE1IFoiLz48L3N2Zz4K"/>
+    <text x="92" y="39" font-size="17" font-weight="600" fill="#e6edf3">Hyper Cards</text>
+    <text x="92" y="62" font-size="13" fill="#9198a1"><tspan x="92" dy="0">Groups terminal commands and output into</tspan><tspan x="92" dy="19">cards you can copy, collapse, and search.</tspan></text>
+    <rect x="92.0" y="96" width="78.2" height="22" rx="11" fill="#f778ba" fill-opacity="0.16" stroke="#f778ba" stroke-opacity="0.35"/><text x="131.1" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#f778ba">JavaScript</text><rect x="176.2" y="96" width="52.4" height="22" rx="11" fill="#f778ba" fill-opacity="0.16" stroke="#f778ba" stroke-opacity="0.35"/><text x="202.5" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#f778ba">Hyper</text>
+  </g>
+</svg>

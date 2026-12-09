@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="140" viewBox="0 0 420 140" role="img" aria-label="goodR: An IDE for writing and programming in R.">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f6f8fa"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8250df"/>
+      <stop offset="1" stop-color="#8250df" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="c"><rect x="0.5" y="0.5" width="419" height="139" rx="14"/></clipPath>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+    <rect x="0.5" y="0.5" width="419" height="139" rx="14" fill="url(#g)" stroke="#d0d7de"/>
+    <rect x="0" y="0" width="420" height="3" fill="url(#a)" clip-path="url(#c)"/>
+    <image x="22" y="22" width="52" height="52" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMiIgZmlsbD0iIzFDMkEzNiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3LjAwIDc0LjAwKSBzY2FsZSgwLjA2NjAwIC0wLjA2NjAwKSIgZD0iTTU1Ljk4MjkxMDE1NjI1IDBWNzAwSDMxNy43Mzk5OTAyMzQzNzVRNDAyLjA4NDcxNjc5Njg3NSA3MDAgNDU3LjMwODcxNTgyMDMxMjUgNjcxLjAzNDU0NTg5ODQzNzVRNTEyLjUzMjcxNDg0Mzc1IDY0Mi4wNjkwOTE3OTY4NzUgNTM5LjU4NDM1MDU4NTkzNzUgNTkzLjcyNDM2NTIzNDM3NVE1NjYuNjM1OTg2MzI4MTI1IDU0NS4zNzk2Mzg2NzE4NzUgNTY2LjYzNTk4NjMyODEyNSA0ODUuNjIxMDkzNzVRNTY2LjYzNTk4NjMyODEyNSA0MjkuNjIxMDkzNzUgNTQwLjI1NjcxMzg2NzE4NzUgMzgxLjE1NTYzOTY0ODQzNzVRNTEzLjg3NzQ0MTQwNjI1IDMzMi42OTAxODU1NDY4NzUgNDU4LjUzMjcxNDg0Mzc1IDMwMy4yMjQ3MzE0NDUzMTI1UTQwMy4xODc5ODgyODEyNSAyNzMuNzU5Mjc3MzQzNzUgMzE2LjA4NDcxNjc5Njg3NSAyNzMuNzU5Mjc3MzQzNzVIMTkwLjk4MDcxMjg5MDYyNVYwWk00MTguOTQ4NzMwNDY4NzUgMCAyNzQuOTEzODE4MzU5Mzc1IDMwNy43MjQzNjUyMzQzNzVINDIxLjA4Mzk4NDM3NUw1NzMuMDQ5ODA0Njg3NSAwWk0xOTAuOTgwNzEyODkwNjI1IDM3MS45OTkyNjc1NzgxMjVIMzA5LjM5NTI2MzY3MTg3NVEzNzAuNjM3NDUxMTcxODc1IDM3MS45OTkyNjc1NzgxMjUgMzk5LjYzNzgxNzM4MjgxMjUgNDAxLjkxMzQ1MjE0ODQzNzVRNDI4LjYzODE4MzU5Mzc1IDQzMS44Mjc2MzY3MTg3NSA0MjguNjM4MTgzNTkzNzUgNDgxLjEwNDAwMzkwNjI1UTQyOC42MzgxODM1OTM3NSA1MjkuNjIxODI2MTcxODc1IDQwMC4wNTE2MzU3NDIxODc1IDU1OC41MDE0NjQ4NDM3NVEzNzEuNDY1MDg3ODkwNjI1IDU4Ny4zODExMDM1MTU2MjUgMzA4Ljk4MTQ0NTMxMjUgNTg3LjM4MTEwMzUxNTYyNUgxOTAuOTgwNzEyODkwNjI1WiIgZmlsbD0iI0ZGRkZGRiIvPjxjaXJjbGUgY3g9Ijc3LjAwIiBjeT0iNDIuMDAiIHI9IjcuNTAiIGZpbGw9IiNFODg5NEQiLz48Y2lyY2xlIGN4PSI3Ny4wMCIgY3k9IjY2LjAwIiByPSI3LjUwIiBmaWxsPSIjRTg4OTREIi8+PC9zdmc+"/>
+    <text x="92" y="39" font-size="17" font-weight="600" fill="#1f2328">goodR</text>
+    <text x="92" y="62" font-size="13" fill="#59636e"><tspan x="92" dy="0">An IDE for writing and programming in R.</tspan></text>
+    <rect x="92.0" y="96" width="46.5" height="22" rx="11" fill="#8250df" fill-opacity="0.1" stroke="#8250df" stroke-opacity="0.35"/><text x="115.2" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#8250df">Tauri</text><rect x="144.5" y="96" width="58.5" height="22" rx="11" fill="#8250df" fill-opacity="0.1" stroke="#8250df" stroke-opacity="0.35"/><text x="173.7" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#8250df">macOS</text><rect x="209.0" y="96" width="68.6" height="22" rx="11" fill="#8250df" fill-opacity="0.1" stroke="#8250df" stroke-opacity="0.35"/><text x="243.3" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#8250df">Local ML</text>
+  </g>
+</svg>

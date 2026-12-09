@@ -15,69 +15,54 @@
 
 <br>
 
-## 🔨 Projects
+## <img src="/icons/shiny-hex.svg" alt="" height="26" align="absmiddle">&nbsp;Research & Evaluation Apps
 
-### <img src="/icons/shiny-hex.svg" alt="" height="24" align="absmiddle">&nbsp;&#8202;R Shiny Apps
-
-- <img src="/icons/overmaps-icon-dark.svg" alt="" height="18" align="absmiddle"> **[Overmaps](https://github.com/drabhikroy/overmaps)** &ndash; Poster-quality maps of any place's street network with an added history window for ancient cities.<br>
-  <code>Street Networks</code> <code>Cartography</code> <code>OpenStreetMap</code> <code>Data Visualization</code>
-
-- <img src="/icons/daybreak-icon-dark.svg" alt="" height="18" align="absmiddle"> **[Daybreak](https://github.com/drabhikroy/daybreak)** &ndash; Platform for statistical analysis and automated reporting with optional local ML.<br>
-  <code>Statistical Analysis</code> <code>Automated Reporting</code> <code>Data Visualization</code> <code>Machine Learning</code>
-
-- <img src="/icons/causality-icon-dark.svg" alt="" height="18" align="absmiddle"> **[Causality](https://github.com/drabhikroy/causality)** &ndash; Workbench for quasi-experimental analysis and causal inference with optional local ML.<br>
-  <code>Causal Inference</code> <code>Quasi-Experimental Methods</code> <code>Effect Estimation</code> <code>Machine Learning</code>
-
-- <img src="/icons/nonconformity-icon-dark.svg" alt="" height="18" align="absmiddle"> **[Nonconformity](https://github.com/drabhikroy/nonconformity)** &ndash; Dashboard for exploring operational time series and pattern discovery with optional local ML.<br>
-  <code>Time Series</code> <code>Trend Analysis</code> <code>Pattern Discovery</code> <code>Machine Learning</code>
-
-- <img src="/icons/tessera-icon-dark.svg" alt="" height="18" align="absmiddle"> **[Tessera](https://github.com/drabhikroy/tessera)** &ndash; Application for exploring and interpreting social network patterns with plain-English insights and optional local ML.<br>
-  <code>Social Network Analysis</code> <code>Community Detection</code> <code>Graph Visualization</code> <code>Machine Learning</code>
+<p align="center">
+  <a href="https://github.com/drabhikroy/daybreak"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/daybreak-dark.svg"><img src="./cards/daybreak-light.svg" alt="Daybreak: Statistical analysis and automated reporting." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/causality"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/causality-dark.svg"><img src="./cards/causality-light.svg" alt="Causality: Quasi-experimental analysis and causal inference." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/nonconformity"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/nonconformity-dark.svg"><img src="./cards/nonconformity-light.svg" alt="Nonconformity: Trends and pattern discovery in operational time series." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/tessera"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/tessera-dark.svg"><img src="./cards/tessera-light.svg" alt="Tessera: Social network patterns, explained in plain English." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/overmaps"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/overmaps-dark.svg"><img src="./cards/overmaps-light.svg" alt="Overmaps: Poster-quality street network maps of any place, with a history window for ancient cities." width="48%"></picture></a>
+</p>
 
 <br>
 
-### 🖥️ Desktop Software
+## 🧮 Research Desktop Apps
 
-- <img src="/icons/docuherence-icon.svg" alt="" height="18" align="absmiddle"> **[Docuherence](https://github.com/drabhikroy/docuherence)** &ndash; Desktop app that keeps every version of your Word documents and lets people write together without losing anyone's changes.<br>
-  <code>Electron</code> <code>Cross Platform</code> <code>Word Documents</code> <code>Version History</code>
-
-- <img src="/icons/goodR-icon.svg" alt="" height="18" align="absmiddle"> **[goodR](https://github.com/drabhikroy/goodR)** &ndash; IDE for writing and programming in R with optional local ML.<br>
-  <code>Tauri</code> <code>macOS</code> <code>R</code> <code>Machine Learning</code>
-  
-- <img src="/icons/the-brightening-icon.svg" alt="" height="18" align="absmiddle"> **[The Brightening](https://github.com/drabhikroy/the-brightening)** &ndash; Menu bar app that raises the brightness of a MacBook Pro XDR display above its usual limit.<br>
-  <code>Swift</code> <code>macOS</code> <code>Menu Bar</code> <code>Display</code>
-
-- <img src="/icons/scrippy-icon.svg" alt="" height="18" align="absmiddle"> **[Scrippy](https://github.com/drabhikroy/scrippy)** &ndash; Finder Quick Action for converting images to any format your Mac can write.<br>
-  <code>Swift</code> <code>macOS</code> <code>Finder</code> <code>Image Conversion</code>
-
-- <img src="/icons/hyper-cards-bolt.svg" alt="" height="18" align="absmiddle"> **[Hyper Cards](https://github.com/drabhikroy/HyperCards)** &ndash; Hyper plugin grouping terminal commands and output into visual cards with copy, collapse, and history search.<br>
-  <code>JavaScript</code> <code>macOS</code> <code>Hyper</code> <code>Terminal</code>
-
-- <img src="/icons/OnColorTheory.svg" alt="" height="18" align="absmiddle"> **[On Color Theory](https://github.com/drabhikroy/OnColorTheory)** &ndash; Workbench for exploring how color values behave and checking the ones you plan to use, with optional local ML.<br>
-  <code>Swift</code> <code>macOS</code> <code>Color Theory</code> <code>Machine Learning</code>
-
-- <img src="/icons/Rank&Folder-Dark.svg" alt="" height="18" align="absmiddle"> **[Rank & Folder](https://github.com/drabhikroy/rank-and-folder)** &ndash; Desktop application for saving different grouping and sorting rules for folders with optional local ML.<br>
-  <code>Swift</code> <code>macOS</code> <code>Finder</code> <code>Machine Learning</code>
-
-- <img src="/icons/chenoot-icon.svg" alt="" height="18" align="absmiddle"> **[Chenoot](https://github.com/drabhikroy/chenoot)** &ndash; Desktop application for creating survey instruments with local ML.<br>
-  <code>Electron</code> <code>Cross Platform</code> <code>Survey Design</code> <code>Machine Learning</code>
-
-- <img src="/icons/eigenframe-icon.svg" alt="" height="18" align="absmiddle"> **[Eigenframe](https://github.com/drabhikroy/Eigenframe)** &ndash; Desktop application for managing dynamic and static wallpapers across Spaces.<br>
-  <code>Swift</code> <code>macOS</code> <code>Live Wallpapers</code> <code>Spaces</code>
+<p align="center">
+  <a href="https://github.com/drabhikroy/chenoot"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/chenoot-dark.svg"><img src="./cards/chenoot-light.svg" alt="Chenoot: Design and build survey instruments." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/goodR"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/goodr-dark.svg"><img src="./cards/goodr-light.svg" alt="goodR: An IDE for writing and programming in R." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/docuherence"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/docuherence-dark.svg"><img src="./cards/docuherence-light.svg" alt="Docuherence: Every version of your Word documents, and co-writing without lost changes." width="48%"></picture></a>
+</p>
 
 <br>
 
-### 🧪 Earlier Work
+## 🖥️ Mac Utilities
 
-- <img src="/icons/visualizations-logo.svg" alt="" height="16" align="absmiddle"> **[Visualizations](https://github.com/drabhikroy/visualizations)** &ndash; Static and interactive data visualizations exploring communication approaches.
+<p align="center">
+  <a href="https://github.com/drabhikroy/the-brightening"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/the-brightening-dark.svg"><img src="./cards/the-brightening-light.svg" alt="The Brightening: Pushes a MacBook Pro XDR display past its usual brightness limit." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/scrippy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/scrippy-dark.svg"><img src="./cards/scrippy-light.svg" alt="Scrippy: A Finder Quick Action that converts images to any format your Mac can write." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/rank-and-folder"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/rank-and-folder-dark.svg"><img src="./cards/rank-and-folder-light.svg" alt="Rank &amp; Folder: Saved grouping and sorting rules for each folder." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/Eigenframe"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/eigenframe-dark.svg"><img src="./cards/eigenframe-light.svg" alt="Eigenframe: Dynamic and static wallpapers across Spaces." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/OnColorTheory"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/on-color-theory-dark.svg"><img src="./cards/on-color-theory-light.svg" alt="On Color Theory: See how color values behave and check the ones you plan to use." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/HyperCards"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/hyper-cards-dark.svg"><img src="./cards/hyper-cards-light.svg" alt="Hyper Cards: Groups terminal commands and output into cards you can copy, collapse, and search." width="48%"></picture></a>
+</p>
 
-- <img src="/icons/shiny-apps-logo.svg" alt="" height="16" align="absmiddle"> **[R Shiny Apps](https://github.com/drabhikroy/shiny-apps)** &ndash; Public Shiny applications for exploring data analysis workflows.
-
-- <img src="/icons/terminal-logo.svg" alt="" height="16" align="absmiddle"> **[Random macOS CLI](https://github.com/drabhikroy/random-macos-cl)** &ndash; Useful macOS terminal commands, snippets, and small automation scripts.
-
-- <img src="/icons/qualtrics-snippets-logo.svg" alt="" height="16" align="absmiddle"> **[Qualtrics Snippets](https://github.com/drabhikroy/qualtrics-snippets)** &ndash; Reusable snippets and utilities for Qualtrics workflows.
+<p align="center">
+  <sub>Wherever a card says <b>Local ML</b>, the machine learning is optional and runs on your own computer.</sub>
+</p>
 
 <br>
+
+## 🧪 Earlier Work
+
+<p>
+  <img src="/icons/visualizations-logo.svg" alt="" height="16" align="absmiddle"> <a href="https://github.com/drabhikroy/visualizations"><b>Visualizations</b></a>&ensp;·&ensp;
+  <img src="/icons/shiny-apps-logo.svg" alt="" height="16" align="absmiddle"> <a href="https://github.com/drabhikroy/shiny-apps"><b>R Shiny Apps</b></a>&ensp;·&ensp;
+  <img src="/icons/terminal-logo.svg" alt="" height="16" align="absmiddle"> <a href="https://github.com/drabhikroy/random-macos-cl"><b>Random macOS CLI</b></a>&ensp;·&ensp;
+  <img src="/icons/qualtrics-snippets-logo.svg" alt="" height="16" align="absmiddle"> <a href="https://github.com/drabhikroy/qualtrics-snippets"><b>Qualtrics Snippets</b></a>
+</p>
+
 <br>
 
 ## 🧰 Languages & Tools
@@ -96,7 +81,6 @@
   <img src="/icons/git-logo.svg" alt="Git" height="30"/>
 </p>
 
-<br>
 <br>
 
 ## 🎓 Graduate Courses Taught
@@ -139,7 +123,6 @@
 <br>
 <br>
 
-
 <p align="center">
   <a href="https://drabhikroy.github.io/drabhikroy/">
     <img
@@ -154,5 +137,3 @@
     View interactive contribution details
   </a>
 </p>
-
-

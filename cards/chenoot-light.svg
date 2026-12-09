@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="140" viewBox="0 0 420 140" role="img" aria-label="Chenoot: Design and build survey instruments.">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f6f8fa"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8250df"/>
+      <stop offset="1" stop-color="#8250df" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="c"><rect x="0.5" y="0.5" width="419" height="139" rx="14"/></clipPath>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+    <rect x="0.5" y="0.5" width="419" height="139" rx="14" fill="url(#g)" stroke="#d0d7de"/>
+    <rect x="0" y="0" width="420" height="3" fill="url(#a)" clip-path="url(#c)"/>
+    <image x="22" y="22" width="52" height="52" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHJlY3QgeD0iNS41IiB5PSI1LjUiIHdpZHRoPSI4OSIgaGVpZ2h0PSI4OSIgcng9IjIyLjUiIGZpbGw9IiMxNDEzMTIiLz48cmVjdCB4PSIxOS42IiB5PSIyMy44IiB3aWR0aD0iMTAuNCIgaGVpZ2h0PSIxMi42IiByeD0iMy4yIiBmaWxsPSIjOEI4NTdDIiBvcGFjaXR5PSIwLjkyIi8+PHJlY3QgeD0iMzIuMiIgeT0iMjMuOCIgd2lkdGg9IjEwLjQiIGhlaWdodD0iMTIuNiIgcng9IjMuMiIgZmlsbD0iIzhCODU3QyIgb3BhY2l0eT0iMC45MiIvPjxyZWN0IHg9IjQ0LjgiIHk9IjIzLjgiIHdpZHRoPSIxMC40IiBoZWlnaHQ9IjEyLjYiIHJ4PSIzLjIiIGZpbGw9IiM4Qjg1N0MiIG9wYWNpdHk9IjAuOTIiLz48cmVjdCB4PSI1Ny40IiB5PSIyMy44IiB3aWR0aD0iMTAuNCIgaGVpZ2h0PSIxMi42IiByeD0iMy4yIiBmaWxsPSIjNDVDOEU4IiBvcGFjaXR5PSIxIi8+PHJlY3QgeD0iNzAiIHk9IjIzLjgiIHdpZHRoPSIxMC40IiBoZWlnaHQ9IjEyLjYiIHJ4PSIzLjIiIGZpbGw9IiM4Qjg1N0MiIG9wYWNpdHk9IjAuOTIiLz48cmVjdCB4PSIxOS42IiB5PSI0Mi44IiB3aWR0aD0iMTAuNCIgaGVpZ2h0PSIxMi42IiByeD0iMy4yIiBmaWxsPSIjNDVDOEU4IiBvcGFjaXR5PSIxIi8+PHJlY3QgeD0iMzIuMiIgeT0iNDIuOCIgd2lkdGg9IjEwLjQiIGhlaWdodD0iMTIuNiIgcng9IjMuMiIgZmlsbD0iIzhCODU3QyIgb3BhY2l0eT0iMC45MiIvPjxyZWN0IHg9IjQ0LjgiIHk9IjQyLjgiIHdpZHRoPSIxMC40IiBoZWlnaHQ9IjEyLjYiIHJ4PSIzLjIiIGZpbGw9IiM4Qjg1N0MiIG9wYWNpdHk9IjAuOTIiLz48cmVjdCB4PSI1Ny40IiB5PSI0Mi44IiB3aWR0aD0iMTAuNCIgaGVpZ2h0PSIxMi42IiByeD0iMy4yIiBmaWxsPSIjOEI4NTdDIiBvcGFjaXR5PSIwLjkyIi8+PHJlY3QgeD0iNzAiIHk9IjQyLjgiIHdpZHRoPSIxMC40IiBoZWlnaHQ9IjEyLjYiIHJ4PSIzLjIiIGZpbGw9IiM4Qjg1N0MiIG9wYWNpdHk9IjAuOTIiLz48cmVjdCB4PSIxOS42IiB5PSI2MS44IiB3aWR0aD0iMTAuNCIgaGVpZ2h0PSIxMi42IiByeD0iMy4yIiBmaWxsPSIjOEI4NTdDIiBvcGFjaXR5PSIwLjkyIi8+PHJlY3QgeD0iMzIuMiIgeT0iNjEuOCIgd2lkdGg9IjEwLjQiIGhlaWdodD0iMTIuNiIgcng9IjMuMiIgZmlsbD0iIzhCODU3QyIgb3BhY2l0eT0iMC45MiIvPjxyZWN0IHg9IjQ0LjgiIHk9IjYxLjgiIHdpZHRoPSIxMC40IiBoZWlnaHQ9IjEyLjYiIHJ4PSIzLjIiIGZpbGw9IiM0NUM4RTgiIG9wYWNpdHk9IjEiLz48cmVjdCB4PSI1Ny40IiB5PSI2MS44IiB3aWR0aD0iMTAuNCIgaGVpZ2h0PSIxMi42IiByeD0iMy4yIiBmaWxsPSIjOEI4NTdDIiBvcGFjaXR5PSIwLjkyIi8+PHJlY3QgeD0iNzAiIHk9IjYxLjgiIHdpZHRoPSIxMC40IiBoZWlnaHQ9IjEyLjYiIHJ4PSIzLjIiIGZpbGw9IiM4Qjg1N0MiIG9wYWNpdHk9IjAuOTIiLz48L3N2Zz4K"/>
+    <text x="92" y="39" font-size="17" font-weight="600" fill="#1f2328">Chenoot</text>
+    <text x="92" y="62" font-size="13" fill="#59636e"><tspan x="92" dy="0">Design and build survey instruments.</tspan></text>
+    <rect x="92.0" y="96" width="64.5" height="22" rx="11" fill="#8250df" fill-opacity="0.1" stroke="#8250df" stroke-opacity="0.35"/><text x="124.3" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#8250df">Electron</text><rect x="162.5" y="96" width="103.7" height="22" rx="11" fill="#8250df" fill-opacity="0.1" stroke="#8250df" stroke-opacity="0.35"/><text x="214.4" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#8250df">Cross-platform</text><rect x="272.2" y="96" width="68.6" height="22" rx="11" fill="#8250df" fill-opacity="0.1" stroke="#8250df" stroke-opacity="0.35"/><text x="306.5" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#8250df">Local ML</text>
+  </g>
+</svg>
