@@ -1650,27 +1650,6 @@ def nes_life_hud(width, hearts=3):
     return ''.join(out)
 
 
-def press_start_prompt(width):
-    """Blinking 'PRESS START' prompt in the bottom-right corner.
-
-    The whole graph links to the interactive viewer, so this tells visitors
-    it can be clicked. The arrow is drawn with pixel blocks rather than a
-    text character, because some systems would show a character as an emoji.
-    """
-    right = width - 22
-    label = 'PRESS START TO EXPLORE'
-    arrow_x = right - 6
-    arrow = ''.join(
-        f'<rect x="{arrow_x + c * 2}" y="{290 + c * 2}" width="2" height="{10 - c * 4}" fill="{GOLD}"/>'
-        for c in range(3))
-    return (
-        '<g class="pixel">'
-        f'<text x="{arrow_x - 6}" y="298" font-size="10" fill="{GOLD}" '
-        f'text-anchor="end" class="label">{label}</text>{arrow}'
-        '<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.55;0.6;1" '
-        'dur="1.4s" repeatCount="indefinite"/></g>')
-
-
 def generate(calendar, sprite_assets):
     days, obstacles, route, attacks = make_map(calendar)
     verify_route(route, obstacles)
@@ -1900,7 +1879,6 @@ def generate(calendar, sprite_assets):
                  f'calcMode="linear" dur="{duration:.4f}s" '
                  'repeatCount="indefinite"/></g>')
     parts.append(text(22,298,"IT'S DANGEROUS TO CODE ALONE!",10,GOLD,'class="label"'))
-    parts.append(press_start_prompt(width))
     parts.append('</g>')  # closes the rounded card clip
     parts.append(f'<rect x="0.5" y="0.5" width="{width-1}" height="{height-1}" rx="14" '
                  'fill="none" stroke="#30363d"/>')
