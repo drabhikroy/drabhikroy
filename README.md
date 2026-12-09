@@ -101,5 +101,5 @@
 </p>
 
 <p align="center">
-  <a href="https://drabhikroy.github.io/drabhikroy/"><img src="./cards/explore-map.svg" alt="Explore the interactive contribution map" width="340"></a>
+  <a href="https://drabhikroy.github.io/drabhikroy/"><img src="./cards/explore-map.svg" alt="Explore the interactive contribution map" width="236"></a>
 </p>

@@ -146,37 +146,35 @@ def button(label, icon, theme):
 
 # ---------- Interactive map button (retro game style) ----------
 def explore_button():
-    """Pixel-style button that links to the interactive contribution viewer.
+    """Compact retro-style button that links to the interactive viewer.
 
-    It uses the same dark screen, gold frame and monospace lettering as the
-    Zelda contribution graph, so it looks the same in light and dark themes.
+    A dark screen with the notched gold frame used by the contribution graph,
+    and a capsule-shaped start key that presses itself on a loop.
+    Looks the same in light and dark themes.
     """
-    w, h = 340, 58
+    w, h = 236, 42
     gold, cream, ink = "#f1d071", "#f2e5b5", "#10151b"
-    px = []
-    # stepped (notched) outer frame, two pixels thick
-    px.append(f'<rect x="2" y="2" width="{w - 4}" height="{h - 4}" fill="{ink}"/>')
-    px.append(f'<rect x="4" y="0" width="{w - 8}" height="2" fill="{gold}"/>')
-    px.append(f'<rect x="4" y="{h - 2}" width="{w - 8}" height="2" fill="{gold}"/>')
-    px.append(f'<rect x="0" y="4" width="2" height="{h - 8}" fill="{gold}"/>')
-    px.append(f'<rect x="{w - 2}" y="4" width="2" height="{h - 8}" fill="{gold}"/>')
+    px = [f'<rect x="2" y="2" width="{w - 4}" height="{h - 4}" fill="{ink}"/>',
+          f'<rect x="4" y="0" width="{w - 8}" height="2" fill="{gold}"/>',
+          f'<rect x="4" y="{h - 2}" width="{w - 8}" height="2" fill="{gold}"/>',
+          f'<rect x="0" y="4" width="2" height="{h - 8}" fill="{gold}"/>',
+          f'<rect x="{w - 2}" y="4" width="2" height="{h - 8}" fill="{gold}"/>']
     for x, y in [(2, 2), (w - 4, 2), (2, h - 4), (w - 4, h - 4)]:
         px.append(f'<rect x="{x}" y="{y}" width="2" height="2" fill="{gold}"/>')
-    # thin inner line, like a game dialog box
-    px.append(f'<rect x="7.5" y="7.5" width="{w - 15}" height="{h - 15}" fill="none" stroke="#b99a53" stroke-opacity="0.55"/>')
-    # blinking selection arrow made of pixel blocks
-    ax, ay = 28, h / 2 - 6
-    arrow = "".join(
-        f'<rect x="{ax + c * 2}" y="{ay + c * 2}" width="2" height="{12 - c * 4}" fill="{gold}"/>'
-        for c in range(3))
-    px.append(f'<g>{arrow}<animate attributeName="opacity" values="1;1;0;0" '
-              'keyTimes="0;0.55;0.6;1" dur="1.4s" repeatCount="indefinite"/></g>')
-    px.append(f'<text x="{w / 2 + 10}" y="{h / 2 + 5}" text-anchor="middle" '
-              f'font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="bold" '
-              f'font-size="13" letter-spacing="0.6" fill="{cream}">EXPLORE THE INTERACTIVE MAP</text>')
+    frame_px = "".join(px)
+    # capsule start key: a recessed well, and a key that dips into it on a loop
+    kx, ky, kw, kh = 33, h / 2 - 6, 30, 12
+    key = (f'<rect x="{kx - 2}" y="{ky - 2}" width="{kw + 4}" height="{kh + 5}" rx="{(kh + 4) / 2}" fill="#05070b" stroke="#b99a53" stroke-opacity="0.6"/>'
+           f'<g><rect x="{kx}" y="{ky}" width="{kw}" height="{kh}" rx="{kh / 2}" fill="{cream}"/>'
+           f'<rect x="{kx + 4}" y="{ky + 2}" width="{kw - 8}" height="2" rx="1" fill="#ffffff" fill-opacity="0.55"/>'
+           '<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 2;0 2;0 0" '
+           'keyTimes="0;0.6;0.65;0.8;0.85" dur="1.6s" repeatCount="indefinite"/></g>')
+    label = (f'<text x="{kx + kw + 14}" y="{h / 2 + 4.5}" '
+             'font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="bold" '
+             f'font-size="12" letter-spacing="0.5" fill="{gold}">EXPLORE THE MAP</text>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-            f'role="img" aria-label="Explore the interactive contribution map">'
-            f'<g shape-rendering="crispEdges">{"".join(px)}</g></svg>\n')
+            'role="img" aria-label="Explore the interactive contribution map">'
+            f'<g shape-rendering="crispEdges">{frame_px}</g>{key}{label}</svg>\n')
 
 
 # ---------- Run R ----------
