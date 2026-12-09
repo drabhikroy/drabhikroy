@@ -15,24 +15,17 @@
 
 <br>
 
-## <img src="/icons/shiny-hex.svg" alt="" height="26" align="absmiddle">&nbsp;Research & Evaluation Apps
+## 📊 Research & Evaluation Apps
 
 <p align="center">
   <a href="https://github.com/drabhikroy/daybreak"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/daybreak-dark.svg"><img src="./cards/daybreak-light.svg" alt="Daybreak: Statistical analysis and automated reporting." width="48%"></picture></a>
   <a href="https://github.com/drabhikroy/causality"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/causality-dark.svg"><img src="./cards/causality-light.svg" alt="Causality: Quasi-experimental analysis and causal inference." width="48%"></picture></a>
   <a href="https://github.com/drabhikroy/nonconformity"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/nonconformity-dark.svg"><img src="./cards/nonconformity-light.svg" alt="Nonconformity: Trends and pattern discovery in operational time series." width="48%"></picture></a>
   <a href="https://github.com/drabhikroy/tessera"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/tessera-dark.svg"><img src="./cards/tessera-light.svg" alt="Tessera: Social network patterns, explained in plain English." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/overmaps"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/overmaps-dark.svg"><img src="./cards/overmaps-light.svg" alt="Overmaps: Poster-quality street network maps of any place, with a history window for ancient cities." width="48%"></picture></a>
-</p>
-
-<br>
-
-## 🧮 Research Desktop Apps
-
-<p align="center">
   <a href="https://github.com/drabhikroy/chenoot"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/chenoot-dark.svg"><img src="./cards/chenoot-light.svg" alt="Chenoot: Design and build survey instruments." width="48%"></picture></a>
   <a href="https://github.com/drabhikroy/goodR"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/goodr-dark.svg"><img src="./cards/goodr-light.svg" alt="goodR: An IDE for writing and programming in R." width="48%"></picture></a>
   <a href="https://github.com/drabhikroy/docuherence"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/docuherence-dark.svg"><img src="./cards/docuherence-light.svg" alt="Docuherence: Every version of your Word documents, and co-writing without lost changes." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/overmaps"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/overmaps-dark.svg"><img src="./cards/overmaps-light.svg" alt="Overmaps: Poster-quality street network maps of any place, with a history window for ancient cities." width="48%"></picture></a>
 </p>
 
 <br>
