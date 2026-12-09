@@ -1663,8 +1663,11 @@ def generate(calendar, sprite_assets):
              f'aria-label="Animated Zelda-inspired GitHub contribution calendar">',
              f'<title>The Legend of Commits - {USERNAME}</title>',
              '<style>.pixel{shape-rendering:crispEdges}.label{font-family:monospace;font-weight:bold}</style>',
+             # Rounded card shape to match the project cards in the README.
+             f'<defs><clipPath id="card-shape"><rect x="0" y="0" width="{width}" height="{height}" rx="14"/></clipPath></defs>',
+             '<g clip-path="url(#card-shape)">',
              box(0,0,width,height,INK),
-             box(5,5,width-10,height-10,'none','stroke="#b99a53" stroke-width="2"'),
+             f'<rect x="6" y="6" width="{width-12}" height="{height-12}" rx="9" fill="none" stroke="#b99a53" stroke-width="2"/>',
              box(10,10,width-20,119,'#090c13'),
              title_header(),
              text(22,119,f'@{USERNAME}  |  {calendar["totalContributions"]} CONTRIBUTIONS',10,CREAM,'class="label"')]
@@ -1876,6 +1879,9 @@ def generate(calendar, sprite_assets):
                  f'calcMode="linear" dur="{duration:.4f}s" '
                  'repeatCount="indefinite"/></g>')
     parts.append(text(22,298,"IT'S DANGEROUS TO CODE ALONE!",10,GOLD,'class="label"'))
+    parts.append('</g>')  # closes the rounded card clip
+    parts.append(f'<rect x="0.5" y="0.5" width="{width-1}" height="{height-1}" rx="14" '
+                 'fill="none" stroke="#30363d"/>')
     parts.append('</svg>')
     svg='\n'.join(parts)
     ET.fromstring(svg)
