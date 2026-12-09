@@ -13,7 +13,7 @@ s = p.read_text(encoding="utf-8")
 a = s.index('<p align="center"><sub>')
 b = s.index("</sub></p>", a) + len("</sub></p>")
 links = "\n".join(
-    f'  <a href="https://{slug}.abhikroyphd.com"><picture><source media="(prefers-color-scheme: dark)" '
+    f'  <a href="https://github.com/drabhikroy/Courses/tree/{slug}"><picture><source media="(prefers-color-scheme: dark)" '
     f'srcset="./cards/courselink-{slug}-dark.svg"><img src="./cards/courselink-{slug}-light.svg" '
     f'alt="{code} {title}" width="24%"></picture></a>' for slug, code, title in COURSES)
 p.write_text(s[:a] + '<p align="center">\n' + links + "\n</p>" + s[b:], encoding="utf-8")
