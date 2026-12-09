@@ -90,7 +90,7 @@
 <p align="center">
   <a href="https://linkedin.com/in/abhikrroy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/contact-linkedin-dark.svg"><img src="./cards/contact-linkedin-light.svg" alt="LinkedIn" width="220"></picture></a>&nbsp;
   <a href="https://codepen.io/abhikrroy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/contact-codepen-dark.svg"><img src="./cards/contact-codepen-light.svg" alt="CodePen" width="220"></picture></a>&nbsp;
-  <a href="https://stackoverflow.com/users/abhikrroy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/contact-stackoverflow-dark.svg"><img src="./cards/contact-stackoverflow-light.svg" alt="Stack Overflow" width="220"></picture></a>
+  <a href="https://stackoverflow.com/users/8794733/obe?tab=profile"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/contact-stackoverflow-dark.svg"><img src="./cards/contact-stackoverflow-light.svg" alt="Stack Overflow" width="220"></picture></a>
 </p>
 
 <br>
