@@ -38,6 +38,9 @@
 
 ### 🖥️ Desktop Software
 
+- <img src="/icons/docuherence-icon.svg" alt="" height="18" align="absmiddle"> **[Docuherence](https://github.com/drabhikroy/docuherence)** &ndash; Desktop app that keeps every version of your Word documents and lets people write together without losing anyone's changes.<br>
+  <code>Electron</code> <code>Cross Platform</code> <code>Word Documents</code> <code>Version History</code>
+
 - <img src="/icons/goodR-icon.svg" alt="" height="18" align="absmiddle"> **[goodR](https://github.com/drabhikroy/goodR)** &ndash; IDE for writing and programming in R with optional local ML.<br>
   <code>Tauri</code> <code>macOS</code> <code>R</code> <code>Machine Learning</code>
   
