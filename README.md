@@ -72,11 +72,16 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/courses-dark.svg"><img src="./cards/courses-light.svg" alt="Graduate courses taught: EDP 611 Measurement &amp; Evaluation, EDP 612 Intro to Research, EDP 613 Statistical Methods I, EDP 617 Program Evaluation, EDP 618 Mixing Research Methods, EDP 619 Survey Research Methods, EDP 693E Data Visualization, EDP 693G Social Network Analysis" width="100%"></picture>
 </p>
 
-<p align="center"><sub>
-  <a href="https://edp611.abhikroyphd.com">EDP 611 Measurement &amp; Evaluation</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://edp612.abhikroyphd.com">EDP 612 Intro to Research</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://edp613.abhikroyphd.com">EDP 613 Statistical Methods I</a><br>
-  <a href="https://edp617.abhikroyphd.com">EDP 617 Program Evaluation</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://edp618.abhikroyphd.com">EDP 618 Mixing Research Methods</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://edp619.abhikroyphd.com">EDP 619 Survey Research Methods</a><br>
-  <a href="https://edp693e.abhikroyphd.com">EDP 693E Data Visualization</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://edp693g.abhikroyphd.com">EDP 693G Social Network Analysis</a>
-</sub></p>
+<p align="center">
+  <a href="https://edp611.abhikroyphd.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/courselink-edp611-dark.svg"><img src="./cards/courselink-edp611-light.svg" alt="EDP 611 Measurement &amp; Evaluation" width="24%"></picture></a>
+  <a href="https://edp612.abhikroyphd.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/courselink-edp612-dark.svg"><img src="./cards/courselink-edp612-light.svg" alt="EDP 612 Intro to Research" width="24%"></picture></a>
+  <a href="https://edp613.abhikroyphd.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/courselink-edp613-dark.svg"><img src="./cards/courselink-edp613-light.svg" alt="EDP 613 Statistical Methods I" width="24%"></picture></a>
+  <a href="https://edp617.abhikroyphd.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/courselink-edp617-dark.svg"><img src="./cards/courselink-edp617-light.svg" alt="EDP 617 Program Evaluation" width="24%"></picture></a>
+  <a href="https://edp618.abhikroyphd.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/courselink-edp618-dark.svg"><img src="./cards/courselink-edp618-light.svg" alt="EDP 618 Mixing Research Methods" width="24%"></picture></a>
+  <a href="https://edp619.abhikroyphd.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/courselink-edp619-dark.svg"><img src="./cards/courselink-edp619-light.svg" alt="EDP 619 Survey Research Methods" width="24%"></picture></a>
+  <a href="https://edp693e.abhikroyphd.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/courselink-edp693e-dark.svg"><img src="./cards/courselink-edp693e-light.svg" alt="EDP 693E Data Visualization" width="24%"></picture></a>
+  <a href="https://edp693g.abhikroyphd.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/courselink-edp693g-dark.svg"><img src="./cards/courselink-edp693g-light.svg" alt="EDP 693G Social Network Analysis" width="24%"></picture></a>
+</p>
 
 <br>
 

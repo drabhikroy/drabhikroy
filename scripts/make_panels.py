@@ -125,6 +125,18 @@ def courses(theme):
                  "Graduate courses taught: " + "; ".join(f"{c} {n}" for _, c, n in COURSES))
 
 
+def course_link(code, title, theme):
+    """Course name as card-font text, so the caption matches the rest of the profile."""
+    t = THEMES[theme]
+    w, h = 200, 44
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+            f'role="img" aria-label="{esc(code)} {esc(title)}">'
+            f'<g font-family="{FONT}" text-anchor="middle">'
+            f'<text x="{w / 2}" y="18" font-size="14" font-weight="600" fill="{ACCENT[theme]}">{esc(code)}</text>'
+            f'<text x="{w / 2}" y="36" font-size="13" fill="{t["title"]}">{esc(title)}</text>'
+            f'</g></svg>')
+
+
 # ---------- Contact buttons ----------
 CONTACTS = [
     ("linkedin", "LinkedIn", "LinkedIn-logo.svg"),
@@ -196,6 +208,8 @@ def build():
     for theme in THEMES:
         files = {f"toolbox-{theme}.svg": toolbox(theme), f"courses-{theme}.svg": courses(theme),
                  f"run-r-{theme}.svg": run_r(theme)}
+        for slug, code, title in COURSES:
+            files[f"courselink-{slug}-{theme}.svg"] = course_link(code, title, theme)
         for slug, label, icon in CONTACTS:
             files[f"contact-{slug}-{theme}.svg"] = button(label, icon, theme)
         for name, svg in files.items():
