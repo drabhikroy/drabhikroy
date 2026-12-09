@@ -120,11 +120,7 @@ def courses(theme):
         y = y0 + r * step_y
         parts.append(f'<image x="{x:.1f}" y="{y:.1f}" width="{hw}" height="{hh}" href="{raster_uri(IMG / f"{slug}.png", 300)}"><title>{esc(code)}: {esc(title)}</title></image>')
     y = y0 + step_y + hh + 30
-    rows = [COURSES[0:3], COURSES[3:6], COURSES[6:8]]
-    for k, group in enumerate(rows):
-        row = "  ·  ".join(f"{c} {n}" for _, c, n in group)
-        parts.append(f'<text x="{PANEL_W / 2}" y="{y + k * 20}" text-anchor="middle" font-size="12.5" fill="{t["body"]}" xml:space="preserve">{esc(row)}</text>')
-    h = y + 20 * (len(rows) - 1) + 24
+    h = y0 + step_y + hh + 26
     return frame(PANEL_W, round(h), theme, "".join(parts),
                  "Graduate courses taught: " + "; ".join(f"{c} {n}" for _, c, n in COURSES))
 
@@ -156,7 +152,7 @@ def run_r(theme):
     ih = round(im.height * iw / im.width)
     h = ih + 2 * pad
     inner = (f'<clipPath id="rc"><rect x="{pad}" y="{pad}" width="{iw}" height="{ih}" rx="8"/></clipPath>'
-             f'<image x="{pad}" y="{pad}" width="{iw}" height="{ih}" clip-path="url(#rc)" href="{raster_uri(IMG / "run-r.png", 1100, "JPEG")}"/>')
+             f'<image x="{pad}" y="{pad}" width="{iw}" height="{ih}" clip-path="url(#rc)" href="{raster_uri(IMG / "run-r.png", 640, "JPEG")}"/>')
     return frame(w, h, theme, inner, "Run, or he's going to tell us about R again!")
 
 

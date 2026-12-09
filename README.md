@@ -72,6 +72,12 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/courses-dark.svg"><img src="./cards/courses-light.svg" alt="Graduate courses taught: EDP 611 Measurement &amp; Evaluation, EDP 612 Intro to Research, EDP 613 Statistical Methods I, EDP 617 Program Evaluation, EDP 618 Mixing Research Methods, EDP 619 Survey Research Methods, EDP 693E Data Visualization, EDP 693G Social Network Analysis" width="100%"></picture>
 </p>
 
+<p align="center"><sub>
+  <a href="https://edp611.abhikroyphd.com">EDP 611 Measurement &amp; Evaluation</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://edp612.abhikroyphd.com">EDP 612 Intro to Research</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://edp613.abhikroyphd.com">EDP 613 Statistical Methods I</a><br>
+  <a href="https://edp617.abhikroyphd.com">EDP 617 Program Evaluation</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://edp618.abhikroyphd.com">EDP 618 Mixing Research Methods</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://edp619.abhikroyphd.com">EDP 619 Survey Research Methods</a><br>
+  <a href="https://edp693e.abhikroyphd.com">EDP 693E Data Visualization</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://edp693g.abhikroyphd.com">EDP 693G Social Network Analysis</a>
+</sub></p>
+
 <br>
 
 ## 📬 Connect With Me
@@ -80,12 +86,6 @@
   <a href="https://linkedin.com/in/abhikrroy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/contact-linkedin-dark.svg"><img src="./cards/contact-linkedin-light.svg" alt="LinkedIn" width="220"></picture></a>&nbsp;
   <a href="https://codepen.io/abhikrroy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/contact-codepen-dark.svg"><img src="./cards/contact-codepen-light.svg" alt="CodePen" width="220"></picture></a>&nbsp;
   <a href="https://stackoverflow.com/users/abhikrroy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/contact-stackoverflow-dark.svg"><img src="./cards/contact-stackoverflow-light.svg" alt="Stack Overflow" width="220"></picture></a>
-</p>
-
-<br>
-
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/run-r-dark.svg"><img src="./cards/run-r-light.svg" alt="Run, or he&#x27;s going to tell us about R again!" width="560"></picture>
 </p>
 
 <br>
