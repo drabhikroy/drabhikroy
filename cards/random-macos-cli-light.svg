@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="140" viewBox="0 0 420 140" role="img" aria-label="Random macOS CLI: Useful macOS terminal commands, snippets, and small automation scripts.">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f6f8fa"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a7f37"/>
+      <stop offset="1" stop-color="#1a7f37" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="c"><rect x="0.5" y="0.5" width="419" height="139" rx="14"/></clipPath>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+    <rect x="0.5" y="0.5" width="419" height="139" rx="14" fill="url(#g)" stroke="#d0d7de"/>
+    <rect x="0" y="0" width="420" height="3" fill="url(#a)" clip-path="url(#c)"/>
+    <image x="22" y="22" width="52" height="52" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4Ij4KICA8IS0tIFdpbmRvdyBib2R5IC0tPgogIDxyZWN0IHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgcng9IjciIGZpbGw9IiMxYzFjMWUiLz4KICA8IS0tIFRpdGxlIGJhciAtLT4KICA8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjM2EzYTNjIi8+CiAgPHJlY3QgeT0iNyIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjciIGZpbGw9IiMzYTNhM2MiLz4KICA8IS0tIFRyYWZmaWMgbGlnaHRzIC0tPgogIDxjaXJjbGUgY3g9IjkiICBjeT0iNyIgcj0iMyIgZmlsbD0iI2ZmNWY1NyIvPgogIDxjaXJjbGUgY3g9IjE4IiBjeT0iNyIgcj0iMyIgZmlsbD0iI2ZlYmMyZSIvPgogIDxjaXJjbGUgY3g9IjI3IiBjeT0iNyIgcj0iMyIgZmlsbD0iIzI4Yzg0MCIvPgogIDwhLS0gUHJvbXB0IGNoZXZyb24gLS0+CiAgPHBvbHlsaW5lIHBvaW50cz0iOCwyNSAxMywyOS41IDgsMzQiIHN0cm9rZT0iIzI4Yzg0MCIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDwhLS0gQ3Vyc29yIGJsb2NrIC0tPgogIDxyZWN0IHg9IjE2IiB5PSIyNSIgd2lkdGg9IjciIGhlaWdodD0iOSIgcng9IjEiIGZpbGw9IiMyOGM4NDAiIG9wYWNpdHk9IjAuODUiLz4KPC9zdmc+Cg=="/>
+    <text x="92" y="39" font-size="17" font-weight="600" fill="#1f2328">Random macOS CLI</text>
+    <text x="92" y="62" font-size="13" fill="#59636e"><tspan x="92" dy="0">Useful macOS terminal commands, snippets,</tspan><tspan x="92" dy="19">and small automation scripts.</tspan></text>
+    <rect x="92.0" y="96" width="45.7" height="22" rx="11" fill="#1a7f37" fill-opacity="0.1" stroke="#1a7f37" stroke-opacity="0.35"/><text x="114.9" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#1a7f37">Shell</text><rect x="143.7" y="96" width="58.5" height="22" rx="11" fill="#1a7f37" fill-opacity="0.1" stroke="#1a7f37" stroke-opacity="0.35"/><text x="173.0" y="111" text-anchor="middle" font-size="11" font-weight="600" fill="#1a7f37">macOS</text>
+  </g>
+</svg>

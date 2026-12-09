@@ -38,6 +38,7 @@ ACCENTS = {
     "research": ("#0969da", "#4493f8"),
     "desktop": ("#8250df", "#ab7df8"),
     "mac": ("#bf3989", "#f778ba"),
+    "earlier": ("#1a7f37", "#3fb950"),
 }
 
 PROJECTS = [
@@ -74,6 +75,15 @@ PROJECTS = [
     ("hyper-cards", "Hyper Cards", "hyper-cards-bolt.svg",
      "Groups terminal commands and output into cards you can copy, collapse, and search.",
      ["JavaScript", "Hyper"], "mac"),
+    ("visualizations", "Visualizations", "visualizations-logo.svg",
+     "Static and interactive data visualizations exploring communication approaches.",
+     ["Data Visualization"], "earlier"),
+    ("shiny-apps", "R Shiny Apps", "shiny-apps-logo.svg",
+     "Public Shiny applications for exploring data analysis workflows.", ["R Shiny"], "earlier"),
+    ("random-macos-cli", "Random macOS CLI", "terminal-logo.svg",
+     "Useful macOS terminal commands, snippets, and small automation scripts.", ["Shell", "macOS"], "earlier"),
+    ("qualtrics-snippets", "Qualtrics Snippets", "qualtrics-snippets-logo.svg",
+     "Reusable snippets and utilities for Qualtrics workflows.", ["Qualtrics"], "earlier"),
 ]
 
 
@@ -169,7 +179,9 @@ def main():
     for p in PROJECTS:
         for theme in THEMES:
             (OUT / f"{p[0]}-{theme}.svg").write_text(card(*p, theme), encoding="utf-8")
-    print(f"Wrote {len(PROJECTS) * 2} cards to {OUT}")
+    print(f"Wrote {len(PROJECTS) * 2} project cards to {OUT}")
+    import make_panels  # the toolbox, courses, contact buttons, and Run R frame
+    make_panels.build()
 
 
 if __name__ == "__main__":

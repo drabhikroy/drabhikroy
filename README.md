@@ -56,68 +56,43 @@
 
 ## 🧪 Earlier Work
 
-<p>
-  <img src="/icons/visualizations-logo.svg" alt="" height="16" align="absmiddle"> <a href="https://github.com/drabhikroy/visualizations"><b>Visualizations</b></a>&ensp;·&ensp;
-  <img src="/icons/shiny-apps-logo.svg" alt="" height="16" align="absmiddle"> <a href="https://github.com/drabhikroy/shiny-apps"><b>R Shiny Apps</b></a>&ensp;·&ensp;
-  <img src="/icons/terminal-logo.svg" alt="" height="16" align="absmiddle"> <a href="https://github.com/drabhikroy/random-macos-cl"><b>Random macOS CLI</b></a>&ensp;·&ensp;
-  <img src="/icons/qualtrics-snippets-logo.svg" alt="" height="16" align="absmiddle"> <a href="https://github.com/drabhikroy/qualtrics-snippets"><b>Qualtrics Snippets</b></a>
+<p align="center">
+  <a href="https://github.com/drabhikroy/visualizations"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/visualizations-dark.svg"><img src="./cards/visualizations-light.svg" alt="Visualizations: Static and interactive data visualizations exploring communication approaches." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/shiny-apps"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/shiny-apps-dark.svg"><img src="./cards/shiny-apps-light.svg" alt="R Shiny Apps: Public Shiny applications for exploring data analysis workflows." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/random-macos-cl"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/random-macos-cli-dark.svg"><img src="./cards/random-macos-cli-light.svg" alt="Random macOS CLI: Useful macOS terminal commands, snippets, and small automation scripts." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/qualtrics-snippets"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/qualtrics-snippets-dark.svg"><img src="./cards/qualtrics-snippets-light.svg" alt="Qualtrics Snippets: Reusable snippets and utilities for Qualtrics workflows." width="48%"></picture></a>
 </p>
 
 <br>
 
 ## 🧰 Languages & Tools
 
-<p align="left">
-  <img src="/icons/R-logo.svg" alt="R" height="30"/>&nbsp;&nbsp;
-  <img src="/icons/HTML5-logo.svg" alt="HTML5" height="30"/>&nbsp;&nbsp;
-  <img src="/icons/CSS3-logo.svg" alt="CSS3" height="30"/>&nbsp;&nbsp;
-  <img src="/icons/JS-logo.svg" alt="JavaScript" height="30"/>&nbsp;&nbsp;
-  <img src="/icons/d3-logo.svg" alt="d3.js" height="30"/>&nbsp;&nbsp;
-  <img src="/icons/LaTeX_logo_white.svg" alt="LaTeX" height="30"/>&nbsp;&nbsp;
-  <img src="/icons/RStudio-logo.svg" alt="RStudio" height="30"/>&nbsp;&nbsp;
-  <img src="/icons/tableau-logo.svg" alt="Tableau" height="30"/>&nbsp;&nbsp;
-  <img src="/icons/Adobe-Photoshop-logo.svg" alt="Adobe Photoshop" height="30"/>&nbsp;&nbsp;
-  <img src="/icons/Hugo-logo.svg" alt="Hugo" height="30"/>&nbsp;&nbsp;
-  <img src="/icons/git-logo.svg" alt="Git" height="30"/>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/toolbox-dark.svg"><img src="./cards/toolbox-light.svg" alt="Languages and tools: R, Shiny, RStudio, JavaScript, d3.js, HTML5, CSS3, LaTeX, Tableau, Photoshop, Hugo, Git; also Swift, SwiftUI, Electron, Tauri, Python, SQL, and Qualtrics" width="100%"></picture>
 </p>
 
 <br>
 
 ## 🎓 Graduate Courses Taught
 
-<br>
-
-<p align="left">
-  <img src="/img/edp611.png" alt="EDP 611 — Measurement/Evaluation" width="140"/>&nbsp;&nbsp;
-  <img src="/img/edp612.png" alt="EDP 612 — Intro to Research" width="140"/>&nbsp;&nbsp;
-  <img src="/img/edp613.png" alt="EDP 613 — Statistical Methods I" width="140"/>&nbsp;&nbsp;
-  <img src="/img/edp617.png" alt="EDP 617 — Program Evaluation" width="140"/>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/courses-dark.svg"><img src="./cards/courses-light.svg" alt="Graduate courses taught: EDP 611 Measurement &amp; Evaluation, EDP 612 Intro to Research, EDP 613 Statistical Methods I, EDP 617 Program Evaluation, EDP 618 Mixing Research Methods, EDP 619 Survey Research Methods, EDP 693E Data Visualization, EDP 693G Social Network Analysis" width="100%"></picture>
 </p>
 
-<br>
-
-<p align="left">
-  <img src="/img/edp618.png" alt="EDP 618 — Mixing Research Methods" width="140"/>&nbsp;&nbsp;
-  <img src="/img/edp619.png" alt="EDP 619 — Survey Research Methods" width="140"/>&nbsp;&nbsp;
-  <img src="/img/edp693e.png" alt="EDP 693E — Data Visualization" width="140"/>&nbsp;&nbsp;
-  <img src="/img/edp693g.png" alt="EDP 693G — Social Network Analysis" width="140"/>
-</p>
-
-<br>
 <br>
 
 ## 📬 Connect With Me
 
-<p align="left">
-  <a href="https://codepen.io/abhikrroy" title="CodePen"><img src="/icons/codepen-logo.svg" alt="CodePen" height="36"/></a>&nbsp;&nbsp;&nbsp;
-  <a href="https://linkedin.com/in/abhikrroy" title="LinkedIn"><img src="/icons/LinkedIn-logo.svg" alt="LinkedIn" height="36"/></a>&nbsp;&nbsp;&nbsp;
-  <a href="https://stackoverflow.com/users/abhikrroy" title="Stack Overflow"><img src="/icons/stack-overflow-logo.svg" alt="Stack Overflow" height="36"/></a>
+<p align="center">
+  <a href="https://linkedin.com/in/abhikrroy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/contact-linkedin-dark.svg"><img src="./cards/contact-linkedin-light.svg" alt="LinkedIn" width="220"></picture></a>&nbsp;
+  <a href="https://codepen.io/abhikrroy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/contact-codepen-dark.svg"><img src="./cards/contact-codepen-light.svg" alt="CodePen" width="220"></picture></a>&nbsp;
+  <a href="https://stackoverflow.com/users/abhikrroy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/contact-stackoverflow-dark.svg"><img src="./cards/contact-stackoverflow-light.svg" alt="Stack Overflow" width="220"></picture></a>
 </p>
 
 <br>
 
-<p align="left">
-  <img src="/img/run-r.png" alt="Run R" height="140"/>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/run-r-dark.svg"><img src="./cards/run-r-light.svg" alt="Run, or he&#x27;s going to tell us about R again!" width="560"></picture>
 </p>
 
 <br>
