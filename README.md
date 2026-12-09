@@ -18,14 +18,14 @@
 ## 🧩 Research & Evaluation Apps
 
 <p align="center">
-  <a href="https://github.com/drabhikroy/causality"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/causality-dark.svg"><img src="./cards/causality-light.svg" alt="Causality: Quasi-experimental analysis and causal inference." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/chenoot"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/chenoot-dark.svg"><img src="./cards/chenoot-light.svg" alt="Chenoot: Design and build survey instruments." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/daybreak"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/daybreak-dark.svg"><img src="./cards/daybreak-light.svg" alt="Daybreak: Statistical analysis and automated reporting." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/docuherence"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/docuherence-dark.svg"><img src="./cards/docuherence-light.svg" alt="Docuherence: Every version of your Word documents, and co-writing without lost changes." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/goodR"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/goodr-dark.svg"><img src="./cards/goodr-light.svg" alt="goodR: An IDE for writing and programming in R." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/nonconformity"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/nonconformity-dark.svg"><img src="./cards/nonconformity-light.svg" alt="Nonconformity: Trends and pattern discovery in operational time series." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/overmaps"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/overmaps-dark.svg"><img src="./cards/overmaps-light.svg" alt="Overmaps: Poster-quality street network maps of any place, with a history window for ancient cities." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/tessera"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/tessera-dark.svg"><img src="./cards/tessera-light.svg" alt="Tessera: Social network patterns, explained in plain English." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/causality"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/causality-dark.svg"><img src="./cards/causality-light.svg" alt="Causality: Estimate causal effects from quasi-experimental designs." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/chenoot"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/chenoot-dark.svg"><img src="./cards/chenoot-light.svg" alt="Chenoot: Build survey instruments and check how well they measure." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/daybreak"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/daybreak-dark.svg"><img src="./cards/daybreak-light.svg" alt="Daybreak: Explore your data, run the stats, and get a written report." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/docuherence"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/docuherence-dark.svg"><img src="./cards/docuherence-light.svg" alt="Docuherence: Keep every version of your Word documents, and co-write without overwriting each other." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/goodR"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/goodr-dark.svg"><img src="./cards/goodr-light.svg" alt="goodR: Write and run R in an IDE built around how it looks and feels." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/nonconformity"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/nonconformity-dark.svg"><img src="./cards/nonconformity-light.svg" alt="Nonconformity: Find out where operational time series depart from their usual pattern." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/overmaps"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/overmaps-dark.svg"><img src="./cards/overmaps-light.svg" alt="Overmaps: Make poster-quality street maps of any place, ancient cities included." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/tessera"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/tessera-dark.svg"><img src="./cards/tessera-light.svg" alt="Tessera: Analyze social networks and get the results in plain English." width="48%"></picture></a>
 </p>
 
 <br>
@@ -33,12 +33,12 @@
 ## 🖥️ Mac Utilities
 
 <p align="center">
-  <a href="https://github.com/drabhikroy/the-brightening"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/the-brightening-dark.svg"><img src="./cards/the-brightening-light.svg" alt="The Brightening: Pushes a MacBook Pro XDR display past its usual brightness limit." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/Eigenframe"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/eigenframe-dark.svg"><img src="./cards/eigenframe-light.svg" alt="Eigenframe: Dynamic and static wallpapers across Spaces." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/HyperCards"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/hyper-cards-dark.svg"><img src="./cards/hyper-cards-light.svg" alt="Hyper Cards: Groups terminal commands and output into cards you can copy, collapse, and search." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/OnColorTheory"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/on-color-theory-dark.svg"><img src="./cards/on-color-theory-light.svg" alt="On Color Theory: See how color values behave and check the ones you plan to use." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/rank-and-folder"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/rank-and-folder-dark.svg"><img src="./cards/rank-and-folder-light.svg" alt="Rank &amp; Folder: Saved grouping and sorting rules for each folder." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/scrippy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/scrippy-dark.svg"><img src="./cards/scrippy-light.svg" alt="Scrippy: A Finder Quick Action that converts images to any format your Mac can write." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/the-brightening"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/the-brightening-dark.svg"><img src="./cards/the-brightening-light.svg" alt="The Brightening: Push a MacBook Pro's XDR display brighter than macOS normally allows." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/Eigenframe"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/eigenframe-dark.svg"><img src="./cards/eigenframe-light.svg" alt="Eigenframe: Set animated or still wallpapers for each desktop Space." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/HyperCards"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/hyper-cards-dark.svg"><img src="./cards/hyper-cards-light.svg" alt="Hyper Cards: Group each terminal command and its output in a card you can copy or collapse." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/OnColorTheory"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/on-color-theory-dark.svg"><img src="./cards/on-color-theory-light.svg" alt="On Color Theory: Learn how color works and check colors before you use them." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/rank-and-folder"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/rank-and-folder-dark.svg"><img src="./cards/rank-and-folder-light.svg" alt="Rank &amp; Folder: Give each Finder folder its own sorting and grouping." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/scrippy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/scrippy-dark.svg"><img src="./cards/scrippy-light.svg" alt="Scrippy: Right-click an image in Finder to convert it to another format." width="48%"></picture></a>
 </p>
 
 <p align="center">
@@ -50,10 +50,10 @@
 ## 🧪 Earlier Work
 
 <p align="center">
-  <a href="https://github.com/drabhikroy/qualtrics-snippets"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/qualtrics-snippets-dark.svg"><img src="./cards/qualtrics-snippets-light.svg" alt="Qualtrics Snippets: Reusable snippets and utilities for Qualtrics workflows." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/random-macos-cl"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/random-macos-cli-dark.svg"><img src="./cards/random-macos-cli-light.svg" alt="Random macOS CLI: Useful macOS terminal commands, snippets, and small automation scripts." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/shiny-apps"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/shiny-apps-dark.svg"><img src="./cards/shiny-apps-light.svg" alt="R Shiny Apps: Public Shiny applications for exploring data analysis workflows." width="48%"></picture></a>
-  <a href="https://github.com/drabhikroy/visualizations"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/visualizations-dark.svg"><img src="./cards/visualizations-light.svg" alt="Visualizations: Static and interactive data visualizations exploring communication approaches." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/qualtrics-snippets"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/qualtrics-snippets-dark.svg"><img src="./cards/qualtrics-snippets-light.svg" alt="Qualtrics Snippets: Reuse snippets in your Qualtrics surveys." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/random-macos-cl"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/random-macos-cli-dark.svg"><img src="./cards/random-macos-cli-light.svg" alt="Random macOS CLI: Run handy terminal commands and small scripts on macOS." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/shiny-apps"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/shiny-apps-dark.svg"><img src="./cards/shiny-apps-light.svg" alt="R Shiny Apps: Explore data with public R Shiny apps." width="48%"></picture></a>
+  <a href="https://github.com/drabhikroy/visualizations"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/visualizations-dark.svg"><img src="./cards/visualizations-light.svg" alt="Visualizations: Explore ways to communicate data with static and interactive charts." width="48%"></picture></a>
 </p>
 
 <br>
