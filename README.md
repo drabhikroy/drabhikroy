@@ -15,7 +15,7 @@
 
 <br>
 
-## 📊 Research & Evaluation Apps
+## 🧩 Research & Evaluation Apps
 
 <p align="center">
   <a href="https://github.com/drabhikroy/daybreak"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/daybreak-dark.svg"><img src="./cards/daybreak-light.svg" alt="Daybreak: Statistical analysis and automated reporting." width="48%"></picture></a>
@@ -58,7 +58,7 @@
 
 <br>
 
-## 🧰 Languages & Tools
+## { } Languages & Tools
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="./cards/toolbox-dark.svg"><img src="./cards/toolbox-light.svg" alt="Languages and tools: R, Shiny, RStudio, JavaScript, d3.js, HTML5, CSS3, LaTeX, Tableau, Photoshop, Hugo, Git; also Swift, SwiftUI, Electron, Tauri, Python, SQL, and Qualtrics" width="100%"></picture>
