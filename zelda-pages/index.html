@@ -15,20 +15,59 @@
     p { margin: 0; }
     .lead { color: #a7b49f; font-size: 13px; line-height: 1.5; }
     .screen { position: relative; overflow: visible; }
-    .screen > svg { display: block; width: 100%; height: auto; border: 1px solid #63542d; background: #10151b; }
+    .screen > svg { display: block; width: 100%; height: auto; }
     .screen rect.contribution-target { fill: transparent; cursor: crosshair; pointer-events: all; }
     .screen rect.contribution-target:focus-visible { outline: none; stroke: #fff4bd; stroke-width: 1.4; fill: #ffffff18; }
     .screen rect.contribution-target:hover { stroke: #fff4bd; stroke-width: .8; fill: #ffffff16; }
+    .screen.playing rect.contribution-target { cursor: default; }
     .tooltip { position: fixed; display: none; pointer-events: none; z-index: 10; padding: 10px 12px; border: 1px solid #b99a53; background: #0d1117; box-shadow: 0 3px 10px #000a; font-size: 12px; line-height: 1.5; max-width: min(280px, 80vw); }
     .tooltip.visible { display: block; }
     .tooltip strong { color: #f1d071; font-weight: 700; }
     .tooltip span { display: block; color: #f2e5b5; }
-    .details { border: 1px solid #41391f; background: #131a18; padding: 12px 15px; margin-top: 14px; min-height: 70px; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
-    .details strong { font-size: 13px; color: #f1d071; }
-    .details span { font-size: 13px; color: #d3dccb; }
+
+    /* Controls above the map */
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px; font-size: 12px; }
+    .pixel-button { font: inherit; font-weight: 700; letter-spacing: .06em; color: #f2e5b5; background: #10151b; border: 2px solid #f1d071; padding: 7px 12px; cursor: pointer; text-transform: uppercase; }
+    .pixel-button:hover { background: #1b2230; }
+    .pixel-button:focus-visible { outline: 2px solid #fff4bd; outline-offset: 2px; }
+    .pixel-button[aria-pressed="true"] { background: #f1d071; color: #10151b; }
+    .status { color: #a7b49f; letter-spacing: .04em; }
+    .status b { color: #f1d071; font-weight: 700; }
+    .help { color: #8d9a86; font-size: 11.5px; line-height: 1.6; margin: -2px 0 12px; }
+    .help kbd { font: inherit; color: #f2e5b5; border: 1px solid #63542d; padding: 0 4px; }
+
+    /* Dialog box under the map: the day Link is standing on, typed out */
+    .details { border: 2px solid #b99a53; outline: 1px solid #63542d; outline-offset: 3px; background: #0b0f14; padding: 12px 15px; margin-top: 18px; min-height: 74px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .details strong { font-size: 13px; color: #f1d071; letter-spacing: .05em; }
+    .details span { font-size: 13px; color: #f2e5b5; letter-spacing: .04em; }
+
+    /* Cave and secret screens drawn over the map */
+    .cave { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: #000000f2; border-radius: 1.5%; text-align: center; padding: 4%; }
+    .cave.open { display: flex; }
+    .cave-inner { max-width: 640px; }
+    .cave h2 { margin: 0 0 18px; font-size: clamp(13px, 2vw, 18px); color: #f2e5b5; letter-spacing: .08em; min-height: 1.3em; }
+    .cave .stat-title { color: #f1d071; font-size: clamp(12px, 1.6vw, 15px); letter-spacing: .06em; min-height: 1.3em; }
+    .cave .stat-value { color: #f2e5b5; font-size: clamp(12px, 1.6vw, 15px); margin-top: 8px; letter-spacing: .04em; min-height: 1.3em; }
+    .cave .leave { color: #8d9a86; font-size: 11px; margin-top: 22px; letter-spacing: .06em; }
+    .flame { display: inline-block; width: 10px; height: 14px; margin: 0 40px 18px; background: #ed3218; box-shadow: 0 -4px 0 -2px #f1d071; }
+
+    /* On-screen controls for touch screens */
+    .touchpad { display: none; justify-content: space-between; align-items: center; margin-top: 14px; user-select: none; -webkit-user-select: none; touch-action: none; }
+    .playing-touch .touchpad { display: flex; }
+    .dpad { display: grid; grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px); }
+    .dpad button, .ab button { font: inherit; font-weight: 700; color: #f2e5b5; background: #1b2230; border: 2px solid #63542d; touch-action: none; }
+    .dpad button:active, .ab button:active { background: #f1d071; color: #10151b; }
+    .dpad [data-dir="U"] { grid-column: 2; grid-row: 1; }
+    .dpad [data-dir="L"] { grid-column: 1; grid-row: 2; }
+    .dpad [data-dir="R"] { grid-column: 3; grid-row: 2; }
+    .dpad [data-dir="D"] { grid-column: 2; grid-row: 3; }
+    .ab { display: flex; gap: 14px; }
+    .ab button { width: 74px; height: 74px; border-radius: 50%; border-color: #b99a53; font-size: 12px; }
+
     footer { font-size: 12px; line-height: 1.6; margin-top: 18px; color: #a7b49f; }
     a { color: #f1d071; text-underline-offset: 3px; }
     a:focus-visible { outline: 2px solid #f1d071; outline-offset: 3px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     @media (prefers-reduced-motion: reduce) { .tooltip { transition: none; } }
   </style>
 </head>
@@ -36,18 +75,56 @@
 <main>
   <header>
     <h1>THE LEGEND OF COMMITS</h1>
-    <p class="lead">Hover, tap, or focus a square to view its contribution count.</p>
+    <p class="lead">Watch the year play out, or press Start and explore it yourself.</p>
   </header>
+
+  <div class="controls">
+    <button id="play-toggle" class="pixel-button" type="button" aria-pressed="false" disabled>Press Start</button>
+    <button id="sound-toggle" class="pixel-button" type="button" aria-pressed="false">Sound: Off</button>
+    <button id="motion-toggle" class="pixel-button" type="button" hidden>Resume animation</button>
+    <span id="status" class="status" aria-live="polite"></span>
+  </div>
+  <p id="help" class="help">
+    Hover, tap, or focus a square to see its contribution count.
+    Press <kbd>Enter</kbd> or Press Start to play: <kbd>Arrows</kbd>/<kbd>WASD</kbd> move,
+    <kbd>Z</kbd>/<kbd>Space</kbd> swings the sword, <kbd>X</kbd> places a bomb, <kbd>M</kbd> toggles sound.
+    A game controller works too.
+  </p>
+
   <div id="screen" class="screen" aria-label="Animated Zelda contribution calendar">
     <p id="loading" class="lead" role="status">Loading the contribution calendar…</p>
+    <div id="cave" class="cave" role="dialog" aria-modal="false" aria-labelledby="cave-title">
+      <div class="cave-inner">
+        <div aria-hidden="true"><span class="flame"></span><span class="flame"></span></div>
+        <h2 id="cave-title"></h2>
+        <div id="cave-stat-title" class="stat-title"></div>
+        <div id="cave-stat-value" class="stat-value"></div>
+        <div class="leave">PRESS ENTER TO LEAVE</div>
+      </div>
+    </div>
   </div>
+
   <div id="details" class="details" aria-live="polite">
     <strong id="selected-date">Choose a contribution square</strong>
     <span id="selected-count">The animated map uses real GitHub contribution data.</span>
   </div>
+
+  <div class="touchpad" id="touchpad" aria-hidden="true">
+    <div class="dpad">
+      <button type="button" data-dir="U" aria-label="Up">↑</button>
+      <button type="button" data-dir="L" aria-label="Left">←</button>
+      <button type="button" data-dir="R" aria-label="Right">→</button>
+      <button type="button" data-dir="D" aria-label="Down">↓</button>
+    </div>
+    <div class="ab">
+      <button type="button" data-action="bomb">BOMB</button>
+      <button type="button" data-action="sword">SWORD</button>
+    </div>
+  </div>
+
   <footer>
     <a href="https://github.com/drabhikroy">Return to the GitHub profile</a>
-    &nbsp;·&nbsp; The animation and the day counts are generated from the same SVG.
+    &nbsp;·&nbsp; The animation, the game and the day counts all come from the same SVG.
   </footer>
 </main>
 <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"><strong></strong><span></span></div>
@@ -61,15 +138,50 @@
   const tipCount = tooltip.querySelector('span');
   const selectedDate = document.getElementById('selected-date');
   const selectedCount = document.getElementById('selected-count');
+  const playToggle = document.getElementById('play-toggle');
+  const soundToggle = document.getElementById('sound-toggle');
+  const motionToggle = document.getElementById('motion-toggle');
+  const statusEl = document.getElementById('status');
+  const caveEl = document.getElementById('cave');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarsePointer = matchMedia('(pointer: coarse)').matches;
   let pinned = false;
   let activeRect = null;
+  let svg = null;
+  let hitGroup = null;
 
   function formatDate(date) {
     return new Intl.DateTimeFormat('en-US', {
       weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
     }).format(new Date(date + 'T12:00:00Z'));
   }
+  const plural = (n, word) => {
+    const ending = word === word.toUpperCase() ? 'S' : 's';
+    return `${n.toLocaleString('en-US')} ${word}${n === 1 ? '' : ending}`;
+  };
 
+  /* ------------------------------------------------------------------ */
+  /* Typewriter for the dialog box (instant when motion is reduced)       */
+  /* ------------------------------------------------------------------ */
+  const typingTokens = {};
+  function typeLines(pairs, speed = 22, channel = 'details') {
+    const token = typingTokens[channel] = (typingTokens[channel] || 0) + 1;
+    for (const [el] of pairs) el.textContent = '';
+    if (reducedMotion) { for (const [el, text] of pairs) el.textContent = text; return; }
+    let line = 0, index = 0;
+    (function step() {
+      if (token !== typingTokens[channel] || line >= pairs.length) return;
+      const [el, text] = pairs[line];
+      index += 1;
+      el.textContent = text.slice(0, index);
+      if (index >= text.length) { line += 1; index = 0; }
+      setTimeout(step, speed);
+    })();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Hover and tap tooltips (work in both watch and play modes)          */
+  /* ------------------------------------------------------------------ */
   function moveTooltip(x, y) {
     const pad = 12;
     const box = tooltip.getBoundingClientRect();
@@ -86,10 +198,10 @@
     activeRect = rect;
     if (persist) pinned = true;
     const date = formatDate(rect.dataset.date);
-    const count = Number(rect.dataset.count);
-    const summary = `${count.toLocaleString('en-US')} contribution${count === 1 ? '' : 's'}`;
+    const summary = plural(Number(rect.dataset.count), 'contribution');
     tipDate.textContent = date;
     tipCount.textContent = summary;
+    typingTokens.details = (typingTokens.details || 0) + 1;
     selectedDate.textContent = date;
     selectedCount.textContent = summary;
     tooltip.classList.add('visible');
@@ -103,21 +215,19 @@
     tooltip.setAttribute('aria-hidden', 'true');
   }
 
-  function attachHitboxes(svg) {
+  function attachHitboxes(svgEl) {
     const group = document.createElementNS(SVG_NS, 'g');
     group.setAttribute('id', 'day-hover-targets');
     group.setAttribute('aria-label', 'Contribution dates');
     const datePattern = /^(\d{4}-\d{2}-\d{2}):\s*(\d+)\s+contributions?$/;
     let count = 0;
-    for (const rect of svg.querySelectorAll('rect')) {
+    for (const rect of svgEl.querySelectorAll('rect')) {
       const title = Array.from(rect.children).find(node => node.localName === 'title');
       if (!title) continue;
       const match = title.textContent.trim().match(datePattern);
       if (!match) continue;
       const hit = document.createElementNS(SVG_NS, 'rect');
-      for (const attr of ['x', 'y', 'width', 'height']) {
-        hit.setAttribute(attr, rect.getAttribute(attr));
-      }
+      for (const attr of ['x', 'y', 'width', 'height']) hit.setAttribute(attr, rect.getAttribute(attr));
       hit.setAttribute('class', 'contribution-target');
       hit.setAttribute('tabindex', '0');
       hit.setAttribute('role', 'button');
@@ -144,8 +254,10 @@
       });
       hit.addEventListener('blur', hide);
       hit.addEventListener('keydown', event => {
+        if (Game.active) return;
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
+          event.stopPropagation();
           const bounds = hit.getBoundingClientRect();
           display(hit, bounds.left + bounds.width / 2, bounds.top + bounds.height / 2, true);
         }
@@ -154,24 +266,802 @@
       count += 1;
     }
     if (!count) throw new Error('No dated contribution squares were found in the SVG.');
-    svg.append(group); // Above the character/scenery so each date can be selected.
-    return count;
+    svgEl.append(group); // Above the character and scenery so each date can be selected.
+    return group;
   }
 
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      pinned = false;
-      activeRect = null;
-      hide();
-    }
-  });
   document.addEventListener('pointerdown', event => {
-    if (!event.target.closest('.contribution-target')) {
-      pinned = false;
-      hide();
-    }
+    if (!event.target.closest('.contribution-target')) { pinned = false; hide(); }
   });
 
+  /* ------------------------------------------------------------------ */
+  /* Sound: simple synthesized effects, off until the visitor turns it on */
+  /* ------------------------------------------------------------------ */
+  const Sound = {
+    ctx: null, on: false,
+    toggle() {
+      this.on = !this.on;
+      if (this.on) {
+        if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        this.ctx.resume();
+      }
+      soundToggle.textContent = `Sound: ${this.on ? 'On' : 'Off'}`;
+      soundToggle.setAttribute('aria-pressed', String(this.on));
+      if (this.on) this.pickup();
+    },
+    tone(freq, dur, { type = 'square', vol = .05, slide = null, delay = 0 } = {}) {
+      if (!this.on || !this.ctx) return;
+      const t = this.ctx.currentTime + delay;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      if (slide) osc.frequency.exponentialRampToValueAtTime(slide, t + dur);
+      gain.gain.setValueAtTime(vol, t);
+      gain.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      osc.connect(gain).connect(this.ctx.destination);
+      osc.start(t); osc.stop(t + dur + .02);
+    },
+    noise(dur, { vol = .08, delay = 0, cutoff = 2400 } = {}) {
+      if (!this.on || !this.ctx) return;
+      const t = this.ctx.currentTime + delay;
+      const length = Math.max(1, Math.floor(this.ctx.sampleRate * dur));
+      const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i += 1) data[i] = Math.random() * 2 - 1;
+      const src = this.ctx.createBufferSource();
+      src.buffer = buffer;
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'lowpass'; filter.frequency.value = cutoff;
+      const gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(vol, t);
+      gain.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      src.connect(filter).connect(gain).connect(this.ctx.destination);
+      src.start(t);
+    },
+    sword() { this.noise(.07, { vol: .05, cutoff: 5000 }); this.tone(1100, .07, { slide: 520, vol: .03 }); },
+    hit() { this.tone(260, .07, { slide: 130 }); },
+    defeat() { this.noise(.22, { vol: .07, cutoff: 1800 }); this.tone(180, .2, { slide: 60, vol: .03 }); },
+    hurt() { this.tone(300, .1, { slide: 140, vol: .06 }); this.tone(150, .14, { delay: .07, vol: .05 }); },
+    block() { this.tone(1760, .05, { vol: .04 }); this.tone(2350, .04, { delay: .03, vol: .03 }); },
+    pickup() { [784, 988, 1319].forEach((f, i) => this.tone(f, .07, { delay: i * .05, vol: .04 })); },
+    heart() { [659, 880, 1047].forEach((f, i) => this.tone(f, .08, { delay: i * .06, type: 'triangle', vol: .08 })); },
+    place() { this.tone(196, .06, { vol: .05 }); },
+    boom() { this.noise(.5, { vol: .14, cutoff: 900 }); this.tone(90, .35, { slide: 40, vol: .06 }); },
+    secret() { [523, 659, 784, 1047, 1319].forEach((f, i) => this.tone(f, .1, { delay: i * .09, type: 'triangle', vol: .08 })); },
+    cave() { [392, 330, 262, 196].forEach((f, i) => this.tone(f, .09, { delay: i * .07, type: 'triangle', vol: .07 })); },
+    start() { [262, 392, 523, 784].forEach((f, i) => this.tone(f, .08, { delay: i * .06, vol: .04 })); },
+    gameOver() { [392, 330, 262, 196, 131].forEach((f, i) => this.tone(f, .16, { delay: i * .14, type: 'triangle', vol: .08 })); },
+    fanfare() { [523, 659, 784, 659, 784, 1047].forEach((f, i) => this.tone(f, .12, { delay: i * .11, vol: .05 })); },
+  };
+  soundToggle.addEventListener('click', () => Sound.toggle());
+
+  /* ------------------------------------------------------------------ */
+  /* The game                                                            */
+  /* ------------------------------------------------------------------ */
+  const LEFT = 28, TOP = 163, PITCH = 16;
+  const DIRS = { U: [-1, 0], D: [1, 0], L: [0, -1], R: [0, 1] };
+  const OPPOSITE = { U: 'D', D: 'U', L: 'R', R: 'L' };
+  const ANGLE = { R: 0, D: 90, L: 180, U: -90 };
+  const HEALTH = { octorok_blue: 2, moblin: 2, moblin_blue: 3, leever_red: 2, leever_blue: 4, peahat: 2 };
+  const CONTACT = { tektite_blue: 1, leever_blue: 1, moblin_blue: 1 };
+  const DROPS = { octorok: 'heart', octorok_blue: 'rupee_blue', moblin: 'bomb', moblin_blue: 'clock',
+                  tektite: 'heart', tektite_blue: 'rupee_blue', peahat: 'fairy', leever_red: 'rupee', leever_blue: 'heart' };
+  const BLOCKING = new Set(['bush', 'tree', 'rock']);
+  const key = (r, c) => `${r},${c}`;
+  const center = (r, c) => [LEFT + c * PITCH + PITCH / 2, TOP + r * PITCH + PITCH / 2];
+  const now = () => performance.now() / 1000;
+  const el = (name, attrs = {}) => {
+    const node = document.createElementNS(SVG_NS, name);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    return node;
+  };
+  function staticClone(node) {
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll('animate, animateTransform, animateMotion, set').forEach(n => n.remove());
+    copy.querySelectorAll('[opacity]').forEach(n => n.setAttribute('opacity', '1'));
+    copy.setAttribute('opacity', '1');
+    copy.style.display = '';
+    copy.removeAttribute('id');
+    return copy;
+  }
+
+  const Game = {
+    active: false, paused: false, data: null, state: null, raf: 0, held: [], hidden: [],
+
+    /* Read everything the game needs from the SVG once. */
+    read(svgEl) {
+      const days = new Map();
+      let cols = 0;
+      for (const hit of hitGroup.querySelectorAll('rect')) {
+        const c = Math.round((Number(hit.getAttribute('x')) - LEFT) / PITCH);
+        const r = Math.round((Number(hit.getAttribute('y')) - TOP) / PITCH);
+        days.set(key(r, c), { date: hit.dataset.date, count: Number(hit.dataset.count) });
+        cols = Math.max(cols, c + 1);
+      }
+      const scenery = [...svgEl.querySelectorAll('[data-scenery]')].map(g => {
+        const [r, c] = g.dataset.cell.split(',').map(Number);
+        return { kind: g.dataset.scenery, r, c, node: g };
+      });
+      const enemies = [...svgEl.querySelectorAll('[data-enemy]')].map(g => {
+        const [r, c] = g.dataset.cell.split(',').map(Number);
+        return { kind: g.dataset.enemy, r, c, node: g };
+      });
+      const pickups = [...svgEl.querySelectorAll('[data-pickup]')].map(g => {
+        const [r, c] = g.dataset.cell.split(',').map(Number);
+        return { name: g.dataset.pickup, r, c, node: g };
+      });
+      const items = {};
+      for (const p of pickups) if (!items[p.name]) items[p.name] = p.node.querySelector('image');
+      const triforceNode = svgEl.querySelector('[data-item="triforce"]');
+      let triforce = null;
+      if (triforceNode) {
+        const [r, c] = triforceNode.dataset.cell.split(',').map(Number);
+        triforce = { r, c, node: triforceNode };
+      }
+      const linkNode = svgEl.querySelector('#link');
+      const linkSprites = {};
+      for (const g of linkNode.querySelectorAll('[data-sprite]')) linkSprites[g.dataset.sprite] = g;
+      const move = [...linkNode.children].find(n => n.localName === 'animateTransform');
+      const [sx, sy] = move.getAttribute('values').split(';')[0].trim().split(/\s+/).map(Number);
+      const start = [Math.round((sy - TOP - PITCH / 2) / PITCH), Math.round((sx - LEFT - PITCH / 2) / PITCH)];
+      const rock = svgEl.querySelector('[data-shield-projectile^="octorok"] image');
+      const spear = svgEl.querySelector('[data-shield-projectile^="moblin"] image');
+      const heartGroups = [...svgEl.querySelectorAll('use[href^="#heart-"]')].map(u => u.parentNode);
+      const mm = svgEl.querySelector('[data-minimap]');
+      const minimap = mm ? mm.dataset.minimap.split(',').map(Number) : null;
+      const heartXs = [...new Set(heartGroups.map(g => Number((g.getAttribute('transform') || '').match(/translate\(([-\d.]+)/)?.[1])))]
+        .filter(Number.isFinite).sort((a, b) => a - b);
+      this.data = { days, cols, scenery, enemies, pickups, items, triforce, linkNode, linkSprites, start,
+                    rock, spear, minimap, heartGroups: [...new Set(heartGroups)], heartXs };
+      this.stats = computeStats(days);
+    },
+
+    toggle() { this.active ? this.stop() : this.start(); },
+
+    start() {
+      if (!this.data) return;
+      this.active = true;
+      this.paused = false;
+      pinned = false; hide();
+      const d = this.data;
+      // Hide everything the autoplay timeline drives; the water keeps moving.
+      this.hidden = [d.linkNode, ...d.enemies.map(e => e.node), ...d.pickups.map(p => p.node),
+                     ...(d.triforce ? [d.triforce.node] : []), ...d.heartGroups,
+                     ...svg.querySelectorAll('[data-shield-projectile], [data-autoplay]')];
+      for (const node of this.hidden) node.style.display = 'none';
+      this.layer = el('g', { id: 'play-layer', class: 'pixel' });
+      svg.insertBefore(this.layer, hitGroup);
+      this.build();
+      if (reducedMotion) svg.pauseAnimations();
+      screen.classList.add('playing');
+      document.body.classList.toggle('playing-touch', coarsePointer);
+      playToggle.textContent = 'Stop playing';
+      playToggle.setAttribute('aria-pressed', 'true');
+      motionToggle.hidden = true;
+      Sound.start();
+      typeLines([[selectedDate, 'YOUR ADVENTURE BEGINS'],
+                 [selectedCount, 'WALK ONTO A DAY TO READ IT. CAVES AND CRACKED ROCKS HIDE SECRETS.']]);
+      this.last = now();
+      this.loop();
+    },
+
+    stop() {
+      this.active = false;
+      cancelAnimationFrame(this.raf);
+      this.closeCave(true);
+      if (this.layer) this.layer.remove();
+      for (const node of this.hidden) node.style.display = '';
+      for (const s of this.data.scenery) s.node.style.display = '';
+      screen.classList.remove('playing');
+      document.body.classList.remove('playing-touch');
+      playToggle.textContent = 'Press Start';
+      playToggle.setAttribute('aria-pressed', 'false');
+      statusEl.textContent = '';
+      if (reducedMotion) { motionToggle.hidden = false; motionToggle.textContent = 'Resume animation'; }
+      else svg.unpauseAnimations();
+      typeLines([[selectedDate, 'Choose a contribution square'],
+                 [selectedCount, 'The animated map uses real GitHub contribution data.']]);
+    },
+
+    build() {
+      const d = this.data;
+      this.layer.replaceChildren();
+      for (const s of d.scenery) s.node.style.display = '';
+      const solid = new Map(d.scenery.filter(s => BLOCKING.has(s.kind)).map(s => [key(s.r, s.c), s]));
+      const caves = d.scenery.filter(s => s.kind === 'cave').sort((a, b) => a.c - b.c);
+      const st = this.state = {
+        solid, caves, effects: [], projectiles: [], bombs: [], pickups: [], enemies: [],
+        frozenUntil: 0, secretIndex: caves.length, triforceTaken: false,
+      };
+      // Items
+      for (const p of d.pickups) this.addItem(p.name, p.r, p.c, null, p.node);
+      if (d.triforce) {
+        const node = staticClone(d.triforce.node);
+        this.layer.append(node);
+        st.triforce = { r: d.triforce.r, c: d.triforce.c, node };
+      }
+      // Enemies
+      for (const e of d.enemies) {
+        const node = staticClone(e.node);
+        const faces = [...node.querySelectorAll('[data-sprite-name]')];
+        node.querySelectorAll('g').forEach(g => g.removeAttribute('transform'));
+        this.layer.append(node);
+        const enemy = { kind: e.kind, anchor: [e.r, e.c], r: e.r, c: e.c, node, faces, alive: true,
+                        hp: HEALTH[e.kind] || 1, face: 'D', from: null, to: null, moveT: 0,
+                        think: now() + .6 + Math.random(), cooldown: 1 + Math.random() * 2, respawnAt: 0, flashUntil: 0 };
+        this.placeEnemy(enemy, ...center(e.r, e.c));
+        this.faceEnemy(enemy, 'D');
+        st.enemies.push(enemy);
+      }
+      // Link
+      const linkGroup = el('g');
+      const sprites = {};
+      for (const [name, g] of Object.entries(d.linkSprites)) {
+        const copy = staticClone(g);
+        copy.style.display = 'none';
+        linkGroup.append(copy);
+        sprites[name] = copy;
+      }
+      this.layer.append(linkGroup);
+      const [r, c] = d.start;
+      st.link = { r, c, face: 'R', node: linkGroup, sprites, from: null, to: null, moveT: 0,
+                  attackUntil: 0, invulnUntil: 0, hp: 3, maxHp: 3, bombs: 3, rupees: 0, shown: null };
+      if (d.minimap) {
+        const [x, y, w, h] = d.minimap;
+        st.mapDot = el('rect', { width: 4, height: 4, fill: '#7fd13b' });
+        st.mapLabel = el('text', { x: x + w / 2, y: y + h + 14, 'font-size': 9, fill: '#a7b49f',
+                                   class: 'label', 'text-anchor': 'middle' });
+        this.layer.append(st.mapDot, st.mapLabel);
+      }
+      this.placeLink(...center(r, c));
+      this.showLinkSprite();
+      this.updateMinimap();
+      // Hearts
+      st.hearts = d.heartXs.map(x => {
+        const g = el('g', { transform: `translate(${x} 60)` });
+        const empty = el('use', { href: '#heart-empty' });
+        const fill = el('use', { href: '#heart-full' });
+        g.append(empty, fill);
+        this.layer.append(g);
+        return fill;
+      });
+      this.updateHearts();
+      this.updateStatus();
+    },
+
+    /* ---------- helpers ---------- */
+    walkable(r, c, { forEnemy = false } = {}) {
+      const st = this.state;
+      if (!this.data.days.has(key(r, c))) return false;
+      if (st.solid.has(key(r, c))) return false;
+      if (forEnemy && st.caves.some(cv => cv.r === r && cv.c === c)) return false;
+      return true;
+    },
+    enemyAt(r, c) { return this.state.enemies.find(e => e.alive && e.r === r && e.c === c); },
+    placeLink(x, y) { const l = this.state.link; l.x = x; l.y = y; l.node.setAttribute('transform', `translate(${x} ${y})`); },
+    placeEnemy(e, x, y) { e.x = x; e.y = y; e.node.setAttribute('transform', `translate(${x} ${y})`); },
+    showLinkSprite() {
+      const l = this.state.link;
+      const name = (now() < l.attackUntil ? 'link_thrust_' : 'link_') + l.face;
+      const pick = l.sprites[name] ? name : 'link_' + l.face;
+      if (l.shown === pick) return;
+      if (l.shown && l.sprites[l.shown]) l.sprites[l.shown].style.display = 'none';
+      if (l.sprites[pick]) l.sprites[pick].style.display = '';
+      l.shown = pick;
+    },
+    faceEnemy(e, face) {
+      e.face = face;
+      const ranged = e.kind.startsWith('octorok') || e.kind.startsWith('moblin');
+      const wanted = ranged && face !== 'D' ? `${e.kind}_${face}` : e.kind;
+      const has = e.faces.some(g => g.dataset.spriteName === wanted);
+      for (const g of e.faces) g.setAttribute('opacity', g.dataset.spriteName === (has ? wanted : e.kind) ? '1' : '0');
+    },
+    updateMinimap() {
+      const st = this.state, l = st.link, d = this.data;
+      if (!st.mapDot) return;
+      const [x, y, w, h] = d.minimap;
+      const sx = (w - 8) / Math.max(1, d.cols - 1), sy = (h - 8) / 6;
+      st.mapDot.setAttribute('x', x + 2 + l.c * sx);
+      st.mapDot.setAttribute('y', y + 2 + l.r * sy);
+      const day = d.days.get(key(l.r, l.c));
+      if (day) st.mapLabel.textContent = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+        .format(new Date(day.date + 'T12:00:00Z')).toUpperCase();
+    },
+    updateHearts() {
+      const l = this.state.link;
+      this.state.hearts.forEach((fill, i) => {
+        if (l.hp >= i + 1) { fill.setAttribute('href', '#heart-full'); fill.style.display = ''; }
+        else if (l.hp >= i + .5) { fill.setAttribute('href', '#heart-left'); fill.style.display = ''; }
+        else fill.style.display = 'none';
+      });
+    },
+    updateStatus() {
+      const l = this.state.link;
+      statusEl.innerHTML = `BOMBS <b>${l.bombs}</b> &nbsp; RUPEES FOUND <b>${l.rupees}</b>`;
+    },
+
+    addItem(name, r, c, lifetime = null, source = null) {
+      const image = this.data.items[name] || (name === 'rupee_blue' ? this.data.items.rupee : null);
+      let node;
+      if (source) node = staticClone(source);
+      else {
+        node = el('g', { transform: `translate(${center(r, c).join(' ')})` });
+        if (image) node.append(image.cloneNode(true));
+      }
+      this.layer.insertBefore(node, this.layer.firstChild);
+      const item = { name, r, c, node, born: now(), expires: lifetime ? now() + lifetime : Infinity };
+      this.state.pickups.push(item);
+      return item;
+    },
+
+    /* ---------- effects ---------- */
+    sparkle(x, y) {
+      const g = el('g', { fill: '#ffffff' });
+      const star = el('use', { href: '#spark-star', x, y });
+      g.append(star);
+      const sparks = [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1.4], [0, 1.4], [-1.4, 0], [1.4, 0]].map(([dx, dy]) => {
+        const s = el('rect', { width: 3, height: 3 });
+        g.append(s);
+        return [s, dx, dy];
+      });
+      this.layer.append(g);
+      this.state.effects.push({ born: now(), life: .38, node: g, update: t => {
+        star.style.display = t < .12 ? '' : 'none';
+        g.setAttribute('fill', t < .13 ? '#ffffff' : t < .26 ? '#f1d071' : '#ed3218');
+        for (const [s, dx, dy] of sparks) {
+          const k = reducedMotion ? .5 : t / .38;
+          s.setAttribute('x', x - 1.5 + dx * (2 + 10 * k));
+          s.setAttribute('y', y - 1.5 + dy * (2 + 10 * k));
+        }
+      } });
+    },
+    puff(x, y, life = .36) {
+      const a = el('use', { href: '#puff-0', x, y });
+      const b = el('use', { href: '#puff-1', x, y });
+      const g = el('g'); g.append(a, b);
+      this.layer.append(g);
+      this.state.effects.push({ born: now(), life, node: g, update: t => {
+        a.style.display = t < life / 2 ? '' : 'none';
+        b.style.display = t < life / 2 ? 'none' : '';
+      } });
+    },
+    flash(x, y) {
+      const r = el('rect', { x: x - 20, y: y - 20, width: 40, height: 40, fill: '#fff4bd' });
+      this.layer.append(r);
+      this.state.effects.push({ born: now(), life: .12, node: r, update: () => {} });
+    },
+
+    /* ---------- player actions ---------- */
+    tryMove(dir) {
+      const st = this.state, l = st.link;
+      if (l.from || now() < l.attackUntil) return;
+      l.face = dir;
+      this.showLinkSprite();
+      const [dr, dc] = DIRS[dir];
+      const r = l.r + dr, c = l.c + dc;
+      const foe = this.enemyAt(r, c);
+      if (foe) { this.hurt(CONTACT[foe.kind] || .5, OPPOSITE[dir]); return; }
+      if (!this.walkable(r, c)) return;
+      l.from = [l.x, l.y]; l.to = center(r, c); l.moveT = 0; l.r = r; l.c = c; l.speed = .16;
+      this.updateMinimap();
+    },
+    arrive() {
+      const st = this.state, l = st.link;
+      const day = this.data.days.get(key(l.r, l.c));
+      for (const item of [...st.pickups]) if (item.r === l.r && item.c === l.c) this.collect(item);
+      if (st.triforce && !st.triforceTaken && st.triforce.r === l.r && st.triforce.c === l.c) {
+        st.triforceTaken = true;
+        st.triforce.node.remove();
+        l.hp = l.maxHp; this.updateHearts();
+        Sound.fanfare();
+        this.openCave('THE TRIFORCE OF COMMITS!', 'A WHOLE YEAR, EXPLORED',
+          `${plural(this.stats.total, 'contribution')} across ${plural(this.stats.activeDays, 'active day')}.`);
+        return;
+      }
+      const cave = st.caves.find(cv => cv.r === l.r && cv.c === l.c);
+      if (cave) {
+        const stat = this.stats.list[st.caves.indexOf(cave) % this.stats.list.length];
+        Sound.cave();
+        this.openCave("IT'S A SECRET TO EVERYBODY.", stat[0], stat[1], OPPOSITE[l.face]);
+        return;
+      }
+      if (day) {
+        typeLines([[selectedDate, formatDate(day.date).toUpperCase()],
+                   [selectedCount, plural(day.count, 'contribution').toUpperCase()]]);
+      }
+    },
+    attack() {
+      const st = this.state, l = st.link;
+      if (l.from || now() < l.attackUntil || this.paused) return;
+      l.attackUntil = now() + .26;
+      this.showLinkSprite();
+      Sound.sword();
+      const [dr, dc] = DIRS[l.face];
+      const foe = this.enemyAt(l.r + dr, l.c + dc);
+      if (foe) this.damageEnemy(foe, 1, l.face);
+    },
+    placeBomb() {
+      const st = this.state, l = st.link;
+      if (this.paused || l.bombs <= 0 || st.bombs.length) return;
+      const [dr, dc] = DIRS[l.face];
+      let r = l.r + dr, c = l.c + dc;
+      if (!this.walkable(r, c) || this.enemyAt(r, c)) { r = l.r; c = l.c; }
+      l.bombs -= 1; this.updateStatus();
+      const image = this.data.items.bomb;
+      const g = el('g', { transform: `translate(${center(r, c).join(' ')})` });
+      if (image) g.append(image.cloneNode(true));
+      this.layer.append(g);
+      st.bombs.push({ r, c, node: g, at: now() + 1.1 });
+      Sound.place();
+    },
+    explode(bomb) {
+      const st = this.state;
+      bomb.node.remove();
+      const [x, y] = center(bomb.r, bomb.c);
+      this.flash(x, y);
+      this.puff(x - 9, y - 6, .45); this.puff(x + 9, y + 6, .45); this.puff(x, y, .45);
+      Sound.boom();
+      for (let dr = -1; dr <= 1; dr += 1) for (let dc = -1; dc <= 1; dc += 1) {
+        const r = bomb.r + dr, c = bomb.c + dc;
+        const rock = st.solid.get(key(r, c));
+        if (rock && rock.kind === 'rock') {
+          st.solid.delete(key(r, c));
+          rock.node.style.display = 'none';
+          const stat = this.stats.list[st.secretIndex % this.stats.list.length];
+          st.secretIndex += 1;
+          setTimeout(() => { if (this.active) { Sound.secret(); this.openCave('YOU FOUND A SECRET!', stat[0], stat[1]); } }, 450);
+        }
+        const foe = this.enemyAt(r, c);
+        if (foe) this.damageEnemy(foe, 4, null);
+      }
+    },
+    collect(item) {
+      const st = this.state, l = st.link;
+      item.node.remove();
+      st.pickups.splice(st.pickups.indexOf(item), 1);
+      if (item.name === 'heart') { l.hp = Math.min(l.maxHp, l.hp + 1); Sound.heart(); }
+      else if (item.name === 'fairy') { l.hp = l.maxHp; Sound.heart(); }
+      else if (item.name === 'bomb') { l.bombs += 4; Sound.pickup(); }
+      else if (item.name === 'clock') { st.frozenUntil = now() + 6; Sound.pickup(); }
+      else if (item.name === 'rupee') { l.rupees += 1; Sound.pickup(); }
+      else if (item.name === 'rupee_blue') { l.rupees += 5; Sound.pickup(); }
+      this.updateHearts(); this.updateStatus();
+    },
+    damageEnemy(foe, amount, pushDir) {
+      foe.hp -= amount;
+      foe.flashUntil = now() + .22;
+      if (foe.hp <= 0) {
+        foe.alive = false;
+        foe.node.style.display = 'none';
+        foe.from = null;
+        this.sparkle(foe.x, foe.y);
+        Sound.defeat();
+        foe.respawnAt = now() + 20;
+        const drop = DROPS[foe.kind];
+        if (drop && this.data.items[drop] !== undefined) this.addItem(drop, foe.r, foe.c, 8);
+        foe.r = foe.anchor[0]; foe.c = foe.anchor[1];
+        return;
+      }
+      Sound.hit();
+      if (pushDir) {
+        const [dr, dc] = DIRS[pushDir];
+        const r = foe.r + dr, c = foe.c + dc;
+        const l = this.state.link;
+        if (this.walkable(r, c, { forEnemy: true }) && !this.enemyAt(r, c) && !(l.r === r && l.c === c)) {
+          foe.from = [foe.x, foe.y]; foe.to = center(r, c); foe.moveT = 0; foe.speed = .1; foe.r = r; foe.c = c;
+        }
+      }
+    },
+    hurt(amount, knockDir) {
+      const st = this.state, l = st.link;
+      if (now() < l.invulnUntil) return;
+      l.hp = Math.max(0, l.hp - amount);
+      l.invulnUntil = now() + 1;
+      this.updateHearts();
+      Sound.hurt();
+      if (knockDir && !l.from) {
+        const [dr, dc] = DIRS[knockDir];
+        const r = l.r + dr, c = l.c + dc;
+        if (this.walkable(r, c) && !this.enemyAt(r, c)) {
+          l.from = [l.x, l.y]; l.to = center(r, c); l.moveT = 0; l.r = r; l.c = c; l.speed = .1; l.knocked = true;
+          this.updateMinimap();
+        }
+      }
+      if (l.hp <= 0) this.gameOver();
+    },
+    gameOver() {
+      Sound.gameOver();
+      this.openCave('GAME OVER', 'THE YEAR WILL WAIT FOR YOU.', 'PRESS ENTER TO TRY AGAIN.');
+      this.state.dead = true;
+    },
+
+    /* ---------- cave and secret screens ---------- */
+    openCave(title, statTitle, statValue, exitDir = null) {
+      this.paused = true;
+      this.caveExit = exitDir;
+      caveEl.classList.add('open');
+      caveEl.setAttribute('aria-modal', 'true');
+      typeLines([[document.getElementById('cave-title'), title],
+                 [document.getElementById('cave-stat-title'), statTitle],
+                 [document.getElementById('cave-stat-value'), statValue]], 18, 'cave');
+    },
+    closeCave(silent = false) {
+      if (!caveEl.classList.contains('open')) return;
+      caveEl.classList.remove('open');
+      caveEl.setAttribute('aria-modal', 'false');
+      if (silent || !this.active) return;
+      if (this.state.dead) { this.build(); }
+      else if (this.caveExit) {
+        const l = this.state.link;
+        const [dr, dc] = DIRS[this.caveExit];
+        if (this.walkable(l.r + dr, l.c + dc) && !this.enemyAt(l.r + dr, l.c + dc)) {
+          l.r += dr; l.c += dc; this.placeLink(...center(l.r, l.c)); this.updateMinimap();
+          l.face = this.caveExit; this.showLinkSprite();
+        }
+      }
+      this.caveExit = null;
+      this.paused = false;
+      this.last = now();
+    },
+
+    /* ---------- enemies ---------- */
+    enemyThink(e, t) {
+      const st = this.state, l = st.link;
+      e.think = t + .7 + Math.random() * .9;
+      if (t < st.frozenUntil) return;
+      const ranged = e.kind.startsWith('octorok') || e.kind.startsWith('moblin');
+      e.cooldown -= 1;
+      if (ranged && e.cooldown <= 0) {
+        const aligned = (e.r === l.r || e.c === l.c) && Math.abs(e.r - l.r) + Math.abs(e.c - l.c) <= 7;
+        if (aligned && this.clearLine(e, l)) {
+          const dir = e.r === l.r ? (l.c > e.c ? 'R' : 'L') : (l.r > e.r ? 'D' : 'U');
+          this.faceEnemy(e, dir);
+          this.fire(e, dir);
+          e.cooldown = 2 + Math.floor(Math.random() * 2);
+          return;
+        }
+      }
+      const order = Object.keys(DIRS).sort(() => Math.random() - .5);
+      for (const dir of order) {
+        const [dr, dc] = DIRS[dir];
+        const r = e.r + dr, c = e.c + dc;
+        if (Math.abs(r - e.anchor[0]) + Math.abs(c - e.anchor[1]) > 3) continue;
+        if (l.r === r && l.c === c) { this.faceEnemy(e, dir); this.hurt(CONTACT[e.kind] || .5, dir); return; }
+        if (!this.walkable(r, c, { forEnemy: true }) || this.enemyAt(r, c)) continue;
+        this.faceEnemy(e, dir);
+        e.from = [e.x, e.y]; e.to = center(r, c); e.moveT = 0; e.speed = .38; e.r = r; e.c = c;
+        return;
+      }
+    },
+    clearLine(e, l) {
+      const dr = Math.sign(l.r - e.r), dc = Math.sign(l.c - e.c);
+      let r = e.r + dr, c = e.c + dc;
+      while (r !== l.r || c !== l.c) {
+        if (this.state.solid.has(key(r, c))) return false;
+        r += dr; c += dc;
+      }
+      return true;
+    },
+    fire(e, dir) {
+      const octo = e.kind.startsWith('octorok');
+      const image = octo ? this.data.rock : this.data.spear;
+      if (!image) return;
+      const outer = el('g');
+      const inner = el('g');
+      if (!octo) inner.setAttribute('transform', `rotate(${ANGLE[dir]})`); // spear art points right
+      inner.append(image.cloneNode(true));
+      outer.append(inner);
+      this.layer.append(outer);
+      const [dx, dy] = [DIRS[dir][1], DIRS[dir][0]];
+      this.state.projectiles.push({ x: e.x + dx * 8, y: e.y + dy * 8, dx, dy, dir, node: outer, speed: 95, damage: .5 });
+    },
+
+    /* ---------- main loop ---------- */
+    loop() {
+      this.raf = requestAnimationFrame(() => this.loop());
+      const t = now();
+      const dt = Math.min(.05, t - this.last);
+      this.last = t;
+      this.pollGamepad();
+      if (this.paused) return;
+      const st = this.state, l = st.link;
+
+      // Link movement
+      if (l.from) {
+        l.moveT += dt / l.speed;
+        const k = Math.min(1, l.moveT);
+        this.placeLink(l.from[0] + (l.to[0] - l.from[0]) * k, l.from[1] + (l.to[1] - l.from[1]) * k);
+        if (k >= 1) { l.from = null; const knocked = l.knocked; l.knocked = false; if (!knocked) this.arrive(); }
+      } else if (this.held.length && t >= l.attackUntil) {
+        this.tryMove(this.held[this.held.length - 1]);
+      }
+      this.showLinkSprite();
+      const invulnerable = t < l.invulnUntil;
+      l.node.setAttribute('opacity', invulnerable && !reducedMotion ? (Math.floor(t * 16) % 2 ? '.25' : '1') : invulnerable ? '.6' : '1');
+
+      // Enemies
+      for (const e of st.enemies) {
+        if (!e.alive) {
+          if (e.respawnAt && t >= e.respawnAt && Math.abs(l.r - e.anchor[0]) + Math.abs(l.c - e.anchor[1]) > 4) {
+            e.respawnAt = 0; e.hp = HEALTH[e.kind] || 1; e.r = e.anchor[0]; e.c = e.anchor[1];
+            const [x, y] = center(e.r, e.c);
+            this.puff(x, y);
+            setTimeout(() => { if (this.active) { e.alive = true; e.node.style.display = ''; this.placeEnemy(e, x, y); } }, 360);
+          }
+          continue;
+        }
+        if (e.from) {
+          e.moveT += dt / e.speed;
+          const k = Math.min(1, e.moveT);
+          this.placeEnemy(e, e.from[0] + (e.to[0] - e.from[0]) * k, e.from[1] + (e.to[1] - e.from[1]) * k);
+          if (k >= 1) e.from = null;
+        } else if (t >= e.think) this.enemyThink(e, t);
+        e.node.setAttribute('opacity', t < e.flashUntil ? (Math.floor(t * 20) % 2 ? '.3' : '1') : '1');
+      }
+
+      // Projectiles: blocked by the shield when Link faces them
+      for (const p of [...st.projectiles]) {
+        if (t < st.frozenUntil) continue;
+        p.x += p.dx * p.speed * dt; p.y += p.dy * p.speed * dt;
+        p.node.setAttribute('transform', `translate(${p.x} ${p.y})`);
+        const c = Math.floor((p.x - LEFT) / PITCH), r = Math.floor((p.y - TOP) / PITCH);
+        const gone = () => { p.node.remove(); st.projectiles.splice(st.projectiles.indexOf(p), 1); };
+        if (r < 0 || r > 6 || c < 0 || c >= this.data.cols || st.solid.has(key(r, c))) { gone(); continue; }
+        if (Math.abs(p.x - l.x) < 9 && Math.abs(p.y - l.y) < 9) {
+          if (l.face === OPPOSITE[p.dir] && t >= l.attackUntil) Sound.block();
+          else this.hurt(p.damage, p.dir);
+          gone();
+        }
+      }
+
+      // Bombs
+      for (const b of [...st.bombs]) {
+        b.node.setAttribute('opacity', reducedMotion || (b.at - t) > .4 || Math.floor(t * 18) % 2 ? '1' : '.4');
+        if (t >= b.at) { st.bombs.splice(st.bombs.indexOf(b), 1); this.explode(b); }
+      }
+
+      // Dropped items blink before they vanish
+      for (const item of [...st.pickups]) {
+        const left = item.expires - t;
+        if (left <= 0) { item.node.remove(); st.pickups.splice(st.pickups.indexOf(item), 1); continue; }
+        const young = t - item.born < .5;
+        const blink = (left < 2 || young) && !reducedMotion;
+        item.node.setAttribute('opacity', blink ? (Math.floor(t * 12) % 2 ? '.2' : '1') : '1');
+      }
+
+      // Effects
+      for (const fx of [...st.effects]) {
+        const age = t - fx.born;
+        if (age >= fx.life) { fx.node.remove(); st.effects.splice(st.effects.indexOf(fx), 1); continue; }
+        fx.update(age);
+      }
+    },
+
+    /* ---------- game controllers ---------- */
+    padState: {},
+    pollGamepad() {
+      const pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : [];
+      if (!pads.length) return;
+      const pad = pads[0];
+      const pressed = i => !!(pad.buttons[i] && pad.buttons[i].pressed);
+      const edge = (name, value) => { const was = this.padState[name]; this.padState[name] = value; return value && !was; };
+      if (edge('start', pressed(9))) { if (caveEl.classList.contains('open')) this.closeCave(); else this.toggle(); }
+      if (!this.active) return;
+      const [ax, ay] = [pad.axes[0] || 0, pad.axes[1] || 0];
+      const dirs = { U: pressed(12) || ay < -.5, D: pressed(13) || ay > .5, L: pressed(14) || ax < -.5, R: pressed(15) || ax > .5 };
+      for (const [dir, on] of Object.entries(dirs)) setHeld(`pad-${dir}`, dir, on);
+      if (edge('a', pressed(0))) { if (caveEl.classList.contains('open')) this.closeCave(); else this.attack(); }
+      if (edge('b', pressed(1) || pressed(2))) this.placeBomb();
+    },
+  };
+
+  if (new URLSearchParams(location.search).has('debug')) window.__game = Game; // for testing only
+
+  /* Held directions, from any source, newest first */
+  const heldSources = new Map();
+  function setHeld(source, dir, on) {
+    if (on) { if (!heldSources.has(source)) { heldSources.set(source, dir); } }
+    else heldSources.delete(source);
+    Game.held = [...heldSources.values()];
+  }
+
+  function computeStats(days) {
+    const list = [...days.values()].sort((a, b) => a.date.localeCompare(b.date));
+    const total = list.reduce((s, d) => s + d.count, 0);
+    const active = list.filter(d => d.count > 0);
+    const best = list.reduce((m, d) => d.count > m.count ? d : m, list[0]);
+    let run = 0, bestRun = 0, runEnd = null, gap = 0, bestGap = 0;
+    for (const d of list) {
+      if (d.count > 0) { run += 1; gap = 0; if (run > bestRun) { bestRun = run; runEnd = d.date; } }
+      else { run = 0; gap += 1; bestGap = Math.max(bestGap, gap); }
+    }
+    const weekdays = ['SUNDAYS', 'MONDAYS', 'TUESDAYS', 'WEDNESDAYS', 'THURSDAYS', 'FRIDAYS', 'SATURDAYS'];
+    const byWeekday = new Array(7).fill(0);
+    const byMonth = new Map();
+    for (const d of list) {
+      byWeekday[new Date(d.date + 'T12:00:00Z').getUTCDay()] += d.count;
+      const m = d.date.slice(0, 7);
+      byMonth.set(m, (byMonth.get(m) || 0) + d.count);
+    }
+    const topDay = byWeekday.indexOf(Math.max(...byWeekday));
+    const [topMonth, topMonthCount] = [...byMonth.entries()].sort((a, b) => b[1] - a[1])[0];
+    const monthName = m => new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+      .format(new Date(m + '-15T12:00:00Z')).toUpperCase();
+    const fmt = d => formatDate(d).toUpperCase();
+    const avg = active.length ? (total / active.length) : 0;
+    const statsList = [
+      ['BUSIEST DAY OF THE YEAR', `${fmt(best.date)}: ${plural(best.count, 'CONTRIBUTION')}`],
+      ['LONGEST STREAK', bestRun ? `${plural(bestRun, 'DAY')} IN A ROW, ENDING ${fmt(runEnd)}` : 'NO STREAK YET'],
+      ['FAVORITE DAY TO COMMIT', `${weekdays[topDay]}, WITH ${plural(byWeekday[topDay], 'CONTRIBUTION')}`],
+      ['BUSIEST MONTH', `${monthName(topMonth)}: ${plural(topMonthCount, 'CONTRIBUTION')}`],
+      ['DAYS WITH CONTRIBUTIONS', `${active.length} OF ${list.length} DAYS`],
+      ['AVERAGE ON AN ACTIVE DAY', `${avg.toFixed(1)} CONTRIBUTIONS`],
+      ['LONGEST REST', `${plural(bestGap, 'DAY')} WITHOUT A CONTRIBUTION`],
+    ];
+    return { total, activeDays: active.length, list: statsList };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Keyboard and touch input                                            */
+  /* ------------------------------------------------------------------ */
+  const KEY_DIRS = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R', w: 'U', s: 'D', a: 'L', d: 'R', W: 'U', S: 'D', A: 'L', D: 'R' };
+  document.addEventListener('keydown', event => {
+    if (event.target.closest && event.target.closest('button, a, input, textarea')) {
+      if (event.key !== 'Escape') return;
+    }
+    const caveOpen = caveEl.classList.contains('open');
+    if (event.key === 'Escape') {
+      pinned = false; activeRect = null; hide();
+      if (caveOpen) Game.closeCave();
+      return;
+    }
+    if (event.key === 'm' || event.key === 'M') { Sound.toggle(); return; }
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      if (caveOpen) Game.closeCave(); else Game.toggle();
+      return;
+    }
+    if (!Game.active) return;
+    if (KEY_DIRS[event.key]) {
+      event.preventDefault();
+      if (caveOpen) { if (KEY_DIRS[event.key] === Game.caveExit) Game.closeCave(); return; }
+      setHeld(`key-${event.key.toLowerCase()}`, KEY_DIRS[event.key], true);
+    } else if ([' ', 'z', 'Z', 'j', 'J'].includes(event.key)) {
+      event.preventDefault();
+      if (caveOpen) Game.closeCave(); else if (!event.repeat) Game.attack();
+    } else if (['x', 'X', 'k', 'K'].includes(event.key)) {
+      event.preventDefault();
+      if (!event.repeat && !caveOpen) Game.placeBomb();
+    }
+  });
+  document.addEventListener('keyup', event => {
+    if (KEY_DIRS[event.key]) setHeld(`key-${event.key.toLowerCase()}`, null, false);
+  });
+  addEventListener('blur', () => { for (const k of [...heldSources.keys()]) if (k.startsWith('key-')) setHeld(k, null, false); });
+
+  for (const button of document.querySelectorAll('.dpad button')) {
+    const source = `touch-${button.dataset.dir}`;
+    button.addEventListener('pointerdown', e => { e.preventDefault(); setHeld(source, button.dataset.dir, true); });
+    for (const type of ['pointerup', 'pointercancel', 'pointerleave']) button.addEventListener(type, () => setHeld(source, null, false));
+  }
+  for (const button of document.querySelectorAll('.ab button')) {
+    button.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      if (caveEl.classList.contains('open')) { Game.closeCave(); return; }
+      if (button.dataset.action === 'sword') Game.attack(); else Game.placeBomb();
+    });
+  }
+  caveEl.addEventListener('click', () => Game.closeCave());
+  playToggle.addEventListener('click', () => { playToggle.blur(); Game.toggle(); });
+  motionToggle.addEventListener('click', () => {
+    if (svg.animationsPaused()) { svg.unpauseAnimations(); motionToggle.textContent = 'Pause animation'; }
+    else { svg.pauseAnimations(); motionToggle.textContent = 'Resume animation'; }
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Load the SVG                                                        */
+  /* ------------------------------------------------------------------ */
   fetch('./zelda-contributions.svg', { cache: 'no-store' })
     .then(response => {
       if (!response.ok) throw new Error(`SVG unavailable (HTTP ${response.status})`);
@@ -180,18 +1070,25 @@
     .then(source => {
       const documentSvg = new DOMParser().parseFromString(source, 'image/svg+xml');
       if (documentSvg.querySelector('parsererror')) throw new Error('SVG could not be parsed.');
-      const svg = document.importNode(documentSvg.documentElement, true);
+      svg = document.importNode(documentSvg.documentElement, true);
       if (svg.localName !== 'svg') throw new Error('Unexpected image format.');
       svg.removeAttribute('width');
       svg.removeAttribute('height');
-      const n = attachHitboxes(svg);
+      hitGroup = attachHitboxes(svg);
       document.getElementById('loading').remove();
-      screen.append(svg);
-      screen.setAttribute('aria-label', `Animated contribution graph with ${n} dated cells`);
+      screen.prepend(svg);
+      screen.setAttribute('aria-label', `Animated contribution graph with ${hitGroup.childElementCount} dated cells`);
+      if (reducedMotion) { svg.pauseAnimations(); motionToggle.hidden = false; }
+      try {
+        Game.read(svg);
+        playToggle.disabled = false;
+      } catch (error) {
+        console.error('Play mode unavailable:', error);
+        playToggle.textContent = 'Play mode unavailable';
+      }
     })
     .catch(error => {
-      document.getElementById('loading').textContent =
-        `Could not load the interactive calendar: ${error.message}`;
+      document.getElementById('loading').textContent = `Could not load the interactive calendar: ${error.message}`;
       console.error(error);
     });
 })();

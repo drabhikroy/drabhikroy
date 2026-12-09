@@ -44,6 +44,12 @@ COLORS = {
     'FOURTH_QUARTILE': '#c1d67a',
 }
 INK, GOLD, CREAM = '#10151b', '#f1d071', '#f2e5b5'
+# Hearts of damage dealt by enemies that touch Link (the ranged foes'
+# shots are always blocked by his shield).
+CONTACT_DAMAGE = {'tektite': .5, 'tektite_blue': 1, 'leever_red': .5,
+                  'leever_blue': 1, 'peahat': .5}
+MAX_HEARTS = 3
+HEIGHT = 318               # Room for the coastline below the calendar.
 # Compact, transparent pixel-art wordmark derived from the approved
 # THE LEGEND OF COMMITS illustration. Embedded here so the generated SVG
 # is self-contained and the daily workflow requires no extra logo file.
@@ -347,6 +353,15 @@ def title_header():
     return text(22, 26, 'THE LEGEND OF', 13, GOLD, 'class="label"') + artwork
 
 QUERY = '''query($login:String!){user(login:$login){contributionsCollection{
+  contributionCalendar{totalContributions weeks{contributionDays{
+    date weekday contributionCount contributionLevel
+  }}}
+}}}'''
+# Same query plus the number of repositories committed to, shown on the HUD
+# key counter. If GitHub ever rejects the extra field, the plain query is
+# used and the key counter is left out rather than failing the daily run.
+QUERY_WITH_REPOS = '''query($login:String!){user(login:$login){contributionsCollection{
+  totalRepositoriesWithContributedCommits
   contributionCalendar{totalContributions weeks{contributionDays{
     date weekday contributionCount contributionLevel
   }}}
@@ -707,22 +722,42 @@ def exact_sprite(images, name, cx, cy, opacity='1'):
             f'preserveAspectRatio="none" image-rendering="pixelated" opacity="{opacity}" href="{uri}"/>')
 
 
+def _graphql(query, token):
+    request = Request('https://api.github.com/graphql',
+        data=json.dumps({'query': query, 'variables': {'login': USERNAME}}).encode(),
+        headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/json',
+                 'User-Agent': 'legend-of-commits'}, method='POST')
+    with urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
 def get_calendar():
     token = os.environ.get('GH_TOKEN')
     if not token:
         raise RuntimeError('GH_TOKEN is required (GitHub Actions sets this). Use --demo locally.')
-    request = Request('https://api.github.com/graphql',
-        data=json.dumps({'query': QUERY, 'variables': {'login': USERNAME}}).encode(),
-        headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/json',
-                 'User-Agent': 'legend-of-commits'}, method='POST')
-    with urlopen(request, timeout=30) as response:
-        payload = json.load(response)
+    payload = _graphql(QUERY_WITH_REPOS, token)
+    if payload.get('errors'):
+        print('Note: repository count unavailable; using the plain calendar query.')
+        payload = _graphql(QUERY, token)
     if payload.get('errors'):
         raise RuntimeError(str(payload['errors']))
     user = (payload.get('data') or {}).get('user')
     if not user:
         raise RuntimeError(f'GitHub user {USERNAME!r} was not returned')
-    return user['contributionsCollection']['contributionCalendar']
+    collection = user['contributionsCollection']
+    calendar = collection['contributionCalendar']
+    calendar['repoCount'] = collection.get('totalRepositoriesWithContributedCommits')
+    return calendar
+
+
+def longest_streak(calendar):
+    """Longest run of consecutive days with at least one contribution."""
+    best = run = 0
+    for week in calendar['weeks']:
+        for day in week['contributionDays']:
+            run = run + 1 if int(day['contributionCount']) > 0 else 0
+            best = max(best, run)
+    return best
 
 
 def demo_calendar(kind='mixed', columns=53):
@@ -751,7 +786,7 @@ def demo_calendar(kind='mixed', columns=53):
                          'weekday': r, 'contributionCount': count,
                          'contributionLevel': level})
         weeks.append({'contributionDays': days})
-    return {'weeks': weeks, 'totalContributions': total}
+    return {'weeks': weeks, 'totalContributions': total, 'repoCount': 14}
 
 
 def box(x, y, w, h, color, attrs=''):
@@ -1152,6 +1187,7 @@ def build_timeline(route, attacks):
     frames=[(0.0,route[0],'link_'+first_dir)]
     enemy_hit={}
     shield_blocks=[]
+    hurts=[]
     arrivals={route[0]:0.0}
     t=0.0
     here=route[0]
@@ -1173,6 +1209,17 @@ def build_timeline(route, attacks):
                 add(.16,here,'link_'+direction)
                 facing=direction
             add(.30,here,'link_'+facing)      # Stop and face the foe.
+            # Contact enemies land one blow before Link strikes back: he is
+            # knocked back half a tile, flashes, and steps back into place.
+            # Position offsets and flashing are drawn from timeline['hurts'].
+            if ev['kind'] in CONTACT_DAMAGE:
+                hurt_start=t
+                add(.10,here,'link_'+facing)  # Knocked back.
+                add(.32,here,'link_'+facing)  # Stunned and flashing.
+                add(.18,here,'link_'+facing)  # Steps back in.
+                hurts.append({'start':hurt_start,'face':facing,
+                              'kind':ev['kind'],'enemy':ev['enemy'],
+                              'damage':CONTACT_DAMAGE[ev['kind']]})
             # Shield automatically blocks frontal rocks and spears while Link
             # is NOT attacking, just as the NES manual describes. First he
             # faces the ranged foe and holds the normal walking/shield sprite.
@@ -1222,7 +1269,7 @@ def build_timeline(route, attacks):
     add(.04,here,'link_'+first_dir)
     assert frames[-1][1:]==frames[0][1:]
     return {'frames':frames,'total':t,'hits':enemy_hit,'arrivals':arrivals,
-            'blocks':shield_blocks, 'starting_face':first_dir}
+            'blocks':shield_blocks, 'starting_face':first_dir, 'hurts':hurts}
 
 
 def choose_respawn(hit, enemy_cell, timeline, duration):
@@ -1431,7 +1478,7 @@ def render_enemy_animation(sprite_assets, kind, cell, schedule, duration):
     for sprite in images:
         status=';'.join('1' if enemy_sprite_name(kind,face[0])==sprite and not face.endswith('B') else '0'
                         for _,_,face in schedule)
-        out.append(f'<g opacity="{int(enemy_sprite_name(kind,schedule[0][2][0])==sprite and not schedule[0][2].endswith('B'))}">'
+        out.append(f'<g data-sprite-name="{sprite}" opacity="{int(enemy_sprite_name(kind,schedule[0][2][0])==sprite and not schedule[0][2].endswith('B'))}">'
                    f'<animate attributeName="opacity" values="{status}" '
                    f'keyTimes="{keytimes}" calcMode="discrete" '
                    f'dur="{duration:.6f}s" repeatCount="indefinite"/>')
@@ -1650,6 +1697,235 @@ def nes_life_hud(width, hearts=3):
     return ''.join(out)
 
 
+# ---------------------------------------------------------------------------
+# HUD, combat feedback and coastline.
+# Everything below is drawn from simple pixel shapes defined here; none of it
+# is copied from game artwork.
+# ---------------------------------------------------------------------------
+HEART_BITMAP = ('01100110', '11111111', '11111111', '11111111',
+                '11111111', '01111110', '00111100', '00011000')
+HEART_FULL, HEART_EMPTY = '#ec321b', '#4a1712'
+
+
+def _frac(t, duration):
+    """Clamp a time to an SVG keyTime strictly inside (0, 1)."""
+    return min(max(t / duration, 1e-6), 1 - 1e-6)
+
+
+def window(start, end, duration):
+    """Discrete opacity animation: visible only between start and end."""
+    a, b = _frac(start, duration), _frac(end, duration)
+    if b <= a:
+        b = min(a + 1e-5, 1 - 1e-7)
+    return (f'<animate attributeName="opacity" values="0;1;0;0" '
+            f'keyTimes="0;{a:.6f};{b:.6f};1" calcMode="discrete" '
+            f'dur="{duration:.4f}s" repeatCount="indefinite"/>')
+
+
+def animate_points(attribute, points, duration, mode='discrete', kind='animate'):
+    """Animate an attribute through (time, value) points over one cycle."""
+    points = sorted(points, key=lambda p: p[0])
+    if points[0][0] > 0:
+        points.insert(0, (0.0, points[0][1]))
+    cleaned = []
+    for t, v in points:
+        k = min(max(t / duration, 0.0), 1.0)
+        k = round(k, 6)
+        if cleaned and k <= cleaned[-1][0]:
+            k = cleaned[-1][0] + 1e-6
+            if k >= 1:
+                continue
+        cleaned.append((k, v))
+    if cleaned[-1][0] < 1:
+        cleaned.append((1.0, cleaned[-1][1]))
+    times = ';'.join(f'{k:.6f}'.rstrip('0').rstrip('.') or '0' for k, _ in cleaned)
+    values = ';'.join(str(v) for _, v in cleaned)
+    if kind == 'transform':
+        return (f'<animateTransform attributeName="transform" type="translate" '
+                f'values="{values}" keyTimes="{times}" calcMode="{mode}" '
+                f'dur="{duration:.4f}s" repeatCount="indefinite"/>')
+    return (f'<animate attributeName="{attribute}" values="{values}" '
+            f'keyTimes="{times}" calcMode="{mode}" '
+            f'dur="{duration:.4f}s" repeatCount="indefinite"/>')
+
+
+def pixel_path(bitmap, x, y, columns=None):
+    """One <path> 'd' string with a 1px square per set bit."""
+    out = []
+    for yy, row in enumerate(bitmap):
+        for xx, bit in enumerate(row):
+            if bit == '1' and (columns is None or xx in columns):
+                out.append(f'M{x+xx:g} {y+yy:g}h1v1h-1z')
+    return ''.join(out)
+
+
+def flicker_points(start, length, step=.06, low=.15):
+    """(time, opacity) points for a quick flicker that ends fully visible."""
+    points, t, on = [], start, False
+    while t < start + length:
+        points.append((t, 1 if on else low))
+        on = not on
+        t += step
+    points.append((start + length, 1))
+    return points
+
+
+def animated_life_hud(width, hp_events, duration):
+    """-LIFE- hearts that empty on damage and refill on pickups."""
+    spacing = 16
+    center_x = width - 60
+    group_width = 8 + (MAX_HEARTS - 1) * spacing
+    hearts_x = center_x - group_width / 2
+    out = ['<defs>'
+           f'<path id="heart-full" d="{pixel_path(HEART_BITMAP, 0, 0)}" fill="{HEART_FULL}"/>'
+           f'<path id="heart-empty" d="{pixel_path(HEART_BITMAP, 0, 0)}" fill="{HEART_EMPTY}"/>'
+           f'<path id="heart-left" d="{pixel_path(HEART_BITMAP, 0, 0, range(4))}" fill="{HEART_FULL}"/>'
+           '</defs>',
+           text(center_x, 52, '-LIFE-', 11, '#ed3218', 'class="label" text-anchor="middle"')]
+    layers = {'empty': ('heart-empty',), 'half': ('heart-empty', 'heart-left'),
+              'full': ('heart-full',)}
+    for slot in range(MAX_HEARTS):
+        x = hearts_x + spacing * slot
+        def state(hp):
+            return 'full' if hp >= slot + 1 else 'half' if hp >= slot + .5 else 'empty'
+        used = {state(hp) for _, hp in hp_events}
+        for name, refs in layers.items():
+            if name not in used:
+                continue
+            shown = [(t, 1 if state(hp) == name else 0) for t, hp in hp_events]
+            initial = int(state(hp_events[0][1]) == name)
+            anim = animate_points('opacity', shown, duration) if len(used) > 1 else ''
+            out.append(f'<g opacity="{initial}" transform="translate({x:g} 60)">{anim}'
+                       + ''.join(f'<use href="#{r}"/>' for r in refs) + '</g>')
+    return ''.join(out)
+
+
+def hud_minimap(frames, duration, calendar, x=388, y=40, w=128, h=48):
+    """Gray overworld map with a dot that follows Link through the year."""
+    cols = len(calendar['weeks'])
+    out = [f'<g data-minimap="{x},{y},{w},{h}">',
+           box(x, y, w, h, '#5f6268'),
+           box(x + 1, y + 1, w - 2, h - 2, '#6c7077')]
+    sx = (w - 8) / max(1, cols - 1)
+    sy = (h - 8) / 6
+    times = [t for t, _, _ in frames]
+    keytimes = ';'.join(f'{min(max(t/duration,0),1):.5f}' for t in times)
+    pos = ';'.join(f'{x + 2 + c*sx:.1f} {y + 2 + r*sy:.1f}' for _, (r, c), _ in frames)
+    out.append(f'<rect data-autoplay="1" x="0" y="0" width="4" height="4" fill="#7fd13b">'
+               f'<animateTransform attributeName="transform" type="translate" values="{pos}" '
+               f'keyTimes="{keytimes}" calcMode="linear" dur="{duration:.4f}s" '
+               f'repeatCount="indefinite"/></rect>')
+    # Month name under the map follows the column Link is walking through.
+    month_of_col = []
+    for week in calendar['weeks']:
+        first = week['contributionDays'][0]['date']
+        month_of_col.append(date.fromisoformat(first).strftime('%b %Y').upper())
+    labels = {}
+    current = None
+    for t, (_, c), _ in frames:
+        label = month_of_col[min(c, cols - 1)]
+        if label != current:
+            labels.setdefault(label, []).append(t)
+            current = label
+    changes = sorted((t, label) for label, ts in labels.items() for t in ts)
+    for label in labels:
+        shown = [(t, 1 if lab == label else 0) for t, lab in changes]
+        initial = int(changes[0][1] == label)
+        out.append(f'<g data-autoplay="1" opacity="{initial}">' + animate_points('opacity', shown, duration)
+                   + text(x + w / 2, y + h + 14, label, 9, '#a7b49f',
+                          'class="label" text-anchor="middle"') + '</g>')
+    out.append('</g>')
+    return ''.join(out)
+
+
+def hud_counters(sprite_assets, stats, x=548, y=46):
+    """Rupee, key and bomb counters carrying real profile statistics."""
+    rows = [('rupee', stats['total'], 'CONTRIBUTIONS'),
+            ('key', stats['repos'], 'REPOSITORIES'),
+            ('bomb', stats['streak'], 'DAY STREAK RECORD')]
+    out, row = [], 0
+    for icon, value, caption in rows:
+        if value is None:
+            continue
+        cy = y + row * 22
+        out.append('<g class="pixel">' + exact_sprite(sprite_assets, icon, x, cy) + '</g>')
+        out.append(text(x + 10, cy + 4, f'X{int(value)}', 11, CREAM, 'class="label"'))
+        out.append(text(x + 58, cy + 4, caption, 8, '#8d9a86', 'class="label"'))
+        row += 1
+    return ''.join(out)
+
+
+def defeat_sparkle(cx, cy, t, duration):
+    """Short burst of sparks where an enemy is defeated."""
+    a, length = t, .38
+    colors = animate_points('fill', [(0, '#ffffff'), (a + .13, '#f1d071'),
+                                     (a + .26, '#ed3218')], duration)
+    out = [f'<g class="pixel" data-autoplay="1" opacity="0" fill="#ffffff">' + window(a, a + length, duration) + colors,
+           f'<use href="#spark-star" x="{cx:g}" y="{cy:g}" opacity="0">' + window(a, a + .12, duration) + '</use>']
+    for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1), (0, -1.4), (0, 1.4), (-1.4, 0), (1.4, 0)):
+        move = animate_points('transform', [(0, '0 0'), (a, '0 0'),
+                                            (a + length, f'{dx*10:g} {dy*10:g}')],
+                              duration, mode='linear', kind='transform')
+        out.append(f'<rect x="{cx-1.5+dx*2:g}" y="{cy-1.5+dy*2:g}" width="3" height="3">{move}</rect>')
+    out.append('</g>')
+    return ''.join(out)
+
+
+PUFF_FRAMES = (
+    # Two original cloud shapes: a small, dense puff and a larger, breaking one.
+    ('000011110000', '000111111000', '011111111110', '011111111110',
+     '111111111111', '111111111111', '111111111111', '011111111110',
+     '001111111100', '000111111000', '000000000000', '000000000000'),
+    ('001100001100', '011110011110', '011111111110', '001111111100',
+     '011110011110', '111100001111', '111100001111', '011110011110',
+     '001111111100', '011111111110', '011110011110', '001100001100'),
+)
+
+
+def effect_defs():
+    """Shared shapes for puffs and sparkles, defined once and reused."""
+    out = ['<defs>']
+    for i, frame in enumerate(PUFF_FRAMES):
+        out.append(f'<g id="puff-{i}"><path d="{pixel_path(frame, -6, -6)}" fill="#ece8dc"/>'
+                   f'<path d="{pixel_path(frame, -6, -5, range(0, 6))}" fill="#b8b3a4"/></g>')
+    out.append(f'<path id="spark-star" d="{pixel_path(("00100", "00100", "11111", "00100", "00100"), -2.5, -2.5)}"/>')
+    out.append('</defs>')
+    return ''.join(out)
+
+
+def spawn_puff(cx, cy, t, duration):
+    """Cloud that swells and breaks apart just before an enemy reappears."""
+    a = t - .36
+    out = [f'<g class="pixel" data-autoplay="1" opacity="0" transform="translate({cx:g} {cy:g})">' + window(a, t, duration)]
+    for i in range(len(PUFF_FRAMES)):
+        start = a + i * .18
+        out.append(f'<use href="#puff-{i}" opacity="0">' + window(start, start + .18, duration) + '</use>')
+    out.append('</g>')
+    return ''.join(out)
+
+
+def water_border(width, cols):
+    """Coastline around the year: deep water, sand edge and shimmering waves."""
+    x0, y0 = LEFT, TOP
+    x1, y1 = LEFT + (cols - 1) * PITCH + CELL, TOP + 6 * PITCH + CELL
+    wx0, wy0, wx1, wy1 = 10, 153, width - 10, y1 + 14
+    out = [box(wx0, wy0, wx1 - wx0, wy1 - wy0, '#1b3a86'),
+           box(x0 - 2, y0 - 2, x1 - x0 + 4, y1 - y0 + 4, '#c9a35f')]
+    groups = {0: [], 1: []}
+    for row, yy in enumerate(range(wy0 + 3, wy1 - 2, 5)):
+        for col, xx in enumerate(range(wx0 + 2 + (row % 2) * 4, wx1 - 4, 8)):
+            if x0 - 4 <= xx <= x1 + 1 and y0 - 4 <= yy <= y1 + 1:
+                continue
+            groups[(row + col) % 2].append(f'M{xx} {yy}h3v1h-3z')
+    palettes = (('#3d6ad3', '#6f9cf0', '#2a50b0'), ('#2a50b0', '#3d6ad3', '#6f9cf0'))
+    for key, marks in groups.items():
+        a, b, c = palettes[key]
+        out.append(f'<path class="pixel" d="{"".join(marks)}" fill="{a}">'
+                   f'<animate attributeName="fill" values="{a};{b};{c};{a}" '
+                   f'dur="2.4s" repeatCount="indefinite"/></path>')
+    return ''.join(out)
+
+
 def generate(calendar, sprite_assets):
     days, obstacles, route, attacks = make_map(calendar)
     verify_route(route, obstacles)
@@ -1657,7 +1933,7 @@ def generate(calendar, sprite_assets):
     duration = timeline['total']
     cols = len(calendar['weeks'])
     width = LEFT*2+(cols-1)*PITCH+CELL
-    height = 312
+    height = HEIGHT
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" '
              f'viewBox="0 0 {width} {height}" role="img" '
              f'aria-label="Animated Zelda-inspired GitHub contribution calendar">',
@@ -1671,7 +1947,16 @@ def generate(calendar, sprite_assets):
              box(10,10,width-20,119,'#090c13'),
              title_header(),
              text(22,119,f'@{USERNAME}  |  {calendar["totalContributions"]} CONTRIBUTIONS',10,CREAM,'class="label"')]
-    parts.append(nes_life_hud(width, hearts=3))
+    # LIFE hearts depend on pickups placed further down; fill in later.
+    life_index = len(parts)
+    parts.append('')
+    stats = {'total': calendar['totalContributions'],
+             'repos': calendar.get('repoCount'),
+             'streak': longest_streak(calendar)}
+    parts.append(hud_minimap(timeline['frames'], duration, calendar))
+    parts.append(hud_counters(sprite_assets, stats))
+    parts.append(water_border(width, cols))
+    parts.append(effect_defs())
 
     # Every real calendar day keeps its green contribution tile and title.
     for c in range(cols):
@@ -1700,7 +1985,8 @@ def generate(calendar, sprite_assets):
     for cell, kind in sorted(obstacles.items()):
         if kind in ENEMY_KINDS:
             continue
-        parts.append('<g class="pixel">'+scenery_asset(sprite_assets, kind, *coordinates(cell))+'</g>')
+        parts.append(f'<g class="pixel" data-scenery="{kind}" data-cell="{cell[0]},{cell[1]}">'
+                     +scenery_asset(sprite_assets, kind, *coordinates(cell))+'</g>')
 
     # Type-specific enemy movement. Cardinal 2D roaming for Octoroks/Moblins,
     # visible short hopping for Tektites and floating motion for Peahats.
@@ -1709,7 +1995,7 @@ def generate(calendar, sprite_assets):
         cell,kind=encounter['enemy'],encounter['kind']
         hit=timeline['hits'][cell]
         repop=choose_respawn(hit,cell,timeline,duration)
-        schedule, stats=enemy_patrol(cell,kind,obstacles,timeline,cols,hit,repop,duration)
+        schedule, patrol_stats=enemy_patrol(cell,kind,obstacles,timeline,cols,hit,repop,duration)
         # Ranged foes turn to face Link while shooting their blockable shot.
         guard=next((b for b in timeline['blocks'] if b['enemy']==cell),None)
         if guard:
@@ -1735,6 +2021,9 @@ def generate(calendar, sprite_assets):
         parts.append('</g>')
         projectiles,shots=ranged_projectiles(kind,schedule,obstacles,cell,duration,hit,repop,cols,sprite_assets,timeline)
         parts.extend(projectiles)
+        parts.append(defeat_sparkle(cx, cy, hit, duration))
+        if repop < duration and repop - .45 > hit:
+            parts.append(spawn_puff(cx, cy, repop, duration))
         # The original NES inventory items are used for enemy drops, rather
         # than unrecognizable diamonds or generic modern game loot icons.
         # Classic visible overworld pickups. A rare fairy or clock appears
@@ -1761,11 +2050,13 @@ def generate(calendar, sprite_assets):
         if drop_cell is not None and drop_end>hit:
             start=max(0,hit/duration)
             stop=drop_end/duration
-            parts.append(f'<g class="pixel" transform="translate({drop_x:g} {drop_y:g})" opacity="0">'
+            parts.append(f'<g class="pixel" data-autoplay="1" transform="translate({drop_x:g} {drop_y:g})" opacity="0">'
                          f'<animate attributeName="opacity" values="0;1;0;0" '
                          f'keyTimes="0;{start:.9f};{stop:.9f};1" '
                          f'calcMode="discrete" dur="{duration:.6f}s" repeatCount="indefinite"/>')
             # Item sprites have genuinely transparent backgrounds.
+            # A dropped item flickers for a moment as it appears.
+            parts.append('<g opacity="1">'+animate_points('opacity', flicker_points(hit, .5), duration))
             _,iw,ih = sprite_assets[item]
             if item=='fairy':
                 parts.append('<g>')
@@ -1775,9 +2066,10 @@ def generate(calendar, sprite_assets):
             parts.append(exact_sprite(sprite_assets,item,0,0))
             if item=='fairy':
                 parts.append('</g>')
-            parts.append('</g>')
-        enemy_reports.append({'kind':kind,'cell':cell,'patrol':stats,
-                              'frames':schedule,'defeated':hit,'respawn':repop,'drop':item,'drop_cell':drop_cell,'shots':shots})
+            parts.append('</g></g>')
+        enemy_reports.append({'kind':kind,'cell':cell,'patrol':patrol_stats,
+                              'frames':schedule,'defeated':hit,'respawn':repop,'drop':item,'drop_cell':drop_cell,'shots':shots,
+                              'collected':drop_end if drop_cell is not None else None})
 
     # Items live INSIDE real contribution squares and disappear only after
     # Link enters their cells. Reserve unique walkable cells on the route.
@@ -1843,6 +2135,26 @@ def generate(calendar, sprite_assets):
                  f'calcMode="discrete" dur="{duration:.6f}s" repeatCount="indefinite"/>'
                  +exact_sprite(sprite_assets,'triforce',0,0)+'</g>')
 
+    # LIFE: contact enemies cost hearts; heart and fairy pickups, and the
+    # Triforce, restore them. Link never drops below half a heart.
+    changes = [(h['start'] + .10, -h['damage']) for h in timeline['hurts']]
+    for e in enemy_reports:
+        if e['collected'] is not None and e['drop'] in ('heart', 'fairy'):
+            changes.append((e['collected'], 'full' if e['drop'] == 'fairy' else 1))
+    for item in pickups:
+        if item['item'] in ('heart', 'fairy'):
+            changes.append((item['collected'], 'full' if item['item'] == 'fairy' else 1))
+    changes.append((finish_time, 'full'))
+    hp, hp_events = MAX_HEARTS, [(0.0, MAX_HEARTS)]
+    for t, change in sorted(changes, key=lambda c: c[0]):
+        if change == 'full':
+            hp = MAX_HEARTS
+        else:
+            hp = min(MAX_HEARTS, max(.5, hp + change))
+        if hp != hp_events[-1][1]:
+            hp_events.append((t, hp))
+    parts[life_index] = animated_life_hud(width, hp_events, duration)
+
     # Shield rocks and spears render BEHIND Link, not over his body.
     # Each also vanishes before crossing the front of his shield.
     parts.extend(shield_deflections(timeline, sprite_assets))
@@ -1858,6 +2170,16 @@ def generate(calendar, sprite_assets):
                        for _,cell,_ in frames)
     states=[state for _,_,state in frames]
     parts.append('<g class="pixel" id="link">')
+    knock, flash = [(0.0, '0 0')], [(0.0, 1)]
+    for h in timeline['hurts']:
+        dx, dy = {'R': (-8, 0), 'L': (8, 0), 'U': (0, 8), 'D': (0, -8)}[h['face']]
+        t0 = h['start']
+        knock += [(t0, '0 0'), (t0 + .10, f'{dx} {dy}'),
+                  (t0 + .42, f'{dx} {dy}'), (t0 + .60, '0 0')]
+        flash += flicker_points(t0, .6)
+    parts.append('<g data-hurt-layer="1">'
+                 + (animate_points('transform', knock, duration, mode='linear', kind='transform')
+                    + animate_points('opacity', flash, duration) if timeline['hurts'] else ''))
     for name in sorted(set(states)):
         values=';'.join('1' if state==name else '0' for state in states)
         dx=dy=0
@@ -1874,11 +2196,12 @@ def generate(calendar, sprite_assets):
                      f'dur="{duration:.4f}s" repeatCount="indefinite"/>')
         parts.append(exact_sprite(sprite_assets,name,dx,dy))
         parts.append('</g>')
+    parts.append('</g>')  # closes the hurt layer
     parts.append('<animateTransform attributeName="transform" type="translate" '
                  f'values="{positions}" keyTimes="{keytimes}" '
                  f'calcMode="linear" dur="{duration:.4f}s" '
                  'repeatCount="indefinite"/></g>')
-    parts.append(text(22,298,"IT'S DANGEROUS TO CODE ALONE!",10,GOLD,'class="label"'))
+    parts.append(text(22,height-14,"IT'S DANGEROUS TO CODE ALONE!",10,GOLD,'class="label"'))
     parts.append('</g>')  # closes the rounded card clip
     parts.append(f'<rect x="0.5" y="0.5" width="{width-1}" height="{height-1}" rx="14" '
                  'fill="none" stroke="#30363d"/>')
@@ -1888,7 +2211,7 @@ def generate(calendar, sprite_assets):
     return svg,{'route':route,'obstacles':obstacles,'attacks':attacks,'days':days,'cols':cols,
                 'collision_checked':True,'dimensions':(width,height),
                 'timeline':timeline,'enemies':enemy_reports,'pickups':pickups, 'triforce_cell':triforce_cell,
-                'shield_blocks':timeline['blocks']}
+                'shield_blocks':timeline['blocks'], 'hp_events':hp_events, 'stats':stats}
 
 
 def main():
