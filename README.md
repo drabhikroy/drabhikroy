@@ -38,6 +38,7 @@
   <a href="https://github.com/drabhikroy/HyperCards"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/hyper-cards-dark.svg"><img src="./cards/hyper-cards-light.svg" alt="Hyper Cards: Group each terminal command and its output in a card you can copy or collapse." width="48%"></picture></a>
   <a href="https://github.com/drabhikroy/OnColorTheory"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/on-color-theory-dark.svg"><img src="./cards/on-color-theory-light.svg" alt="On Color Theory: Learn how color works and check colors before you use them." width="48%"></picture></a>
   <a href="https://github.com/drabhikroy/rank-and-folder"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/rank-and-folder-dark.svg"><img src="./cards/rank-and-folder-light.svg" alt="Rank &amp; Folder: Give each Finder folder its own sorting and grouping." width="48%"></picture></a>
+    <a href="https://github.com/drabhikroy/replace-with-space"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/replace-wth-space-dark.svg"><img src="./cards/replace-with-space-light.svg" alt="Replace with Space: Swap out select special characters in filenames for spaces." width="48%"></picture></a>
   <a href="https://github.com/drabhikroy/scrippy"><picture><source media="(prefers-color-scheme: dark)" srcset="./cards/scrippy-dark.svg"><img src="./cards/scrippy-light.svg" alt="Scrippy: Right-click an image in Finder to convert it to another format." width="48%"></picture></a>
 </p>
 
